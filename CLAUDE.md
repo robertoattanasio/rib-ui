@@ -1,0 +1,89 @@
+# react-rib
+
+Unstyled React building blocks on the native elements, for a design system to dress: `render`, compound parts, native state, and a CSS file of behaviour rules per component. Public package on npm.
+
+## Docs
+
+- [README.md](./README.md): what it is, install, the contract, links to the docs.
+- [docs/](./docs/): one file per component in `docs/components/`, plus [scripts.md](./docs/scripts.md) and [release.md](./docs/release.md).
+
+Read the component's doc before changing it. When a prop, a part, an attribute or a CSS rule changes, update its doc in the same change.
+
+## Structure
+
+```
+src/
+  index.ts                      the only barrel
+  base/
+    base.ts                     baseProps: what clickable does
+    base.helper.ts              the event guards, disabledProps, waitForAnimations
+    base.constant.ts            the press keys
+    base.type.ts                RibProps: render and clickable
+  render/
+    render.helper.ts            renderElement, mergeProps, mergeRef
+    render.type.ts              RenderProps
+  chevron/chevron.tsx           the one icon the library ships
+  field/field.helper.ts         what Input and TextArea share
+  <name>/
+    <name>.tsx                  the component and its parts
+    <name>.type.ts              its prop types
+    <name>.css                  its behaviour rules, exported as "react-rib/<name>.css"
+    <name>.helper.ts            pure functions, when it has any
+    <name>.hook.ts              hooks, when it has any
+docs/components/<name>.md
+```
+
+## Naming
+
+| What           | Convention                           | Example                     |
+| -------------- | ------------------------------------ | --------------------------- |
+| folder, file   | kebab-case, singular                 | `button-group/`             |
+| component      | PascalCase                           | `ButtonGroup`               |
+| part           | `Component.Part`                     | `Button.Label`              |
+| props type     | `<Component>Props`, in `.type.ts`    | `ButtonProps`               |
+| part props     | `<Component><Part>Props`             | `ButtonLabelProps`          |
+| root attribute | `data-rib="<name>"`                  | `data-rib="button-group"`   |
+| part attribute | `data-<part>`                        | `data-label`, `data-control` |
+| output         | `--rib-<component>-<thing>`          | `--rib-slider-value`        |
+
+## The contract
+
+- `render` replaces the default element. `renderElement` clones it and merges props: handlers are chained, `className` joined, `style` merged, refs combined. The element's own props win.
+- `clickable={false}` is `baseProps`: `data-clickable="false"`, `tabindex="-1"`, and click, pointer, mouse down and the press keys stopped in the capture phase. No ARIA, no style: it is "not interactive", not "disabled".
+- `disabled` is native. The library emulates it only where the element has none: `disabledProps` is `aria-disabled="true"`, `tabindex="-1"` and the same guards. A link rendered as a disabled button also loses its `href`.
+- The library never holds state. State is the browser's, through the native element (`<details open>`, `<input checked>`), or the consumer's, through the native prop and event (`open` and `onToggle`, `checked` and `onChange`). Popover and Layer take `open` and `onClose` from the consumer and never open themselves; the only internal state is "keep the children mounted until the close animation ends".
+- JavaScript only where the platform has a gap: a `div` behaving as a button, `indeterminate`, the slider's value as a CSS output, Popover's dismiss, Layer's `showModal()`, focusing a field from its box. Everything else is HTML and CSS.
+- Parts are static members, never exported alone. Each part reads nothing: props flow from the consumer.
+- No icon library: `Chevron` is the one icon, the default of `Disclosure.Icon` and `Select.Icon`.
+- Everything is SSR-safe: no DOM access outside effects and event handlers, and what must be right before hydration (`--rib-slider-value`, `--rib-progress-value`) is written as inline style at render.
+
+## CSS
+
+- One file per component, every rule in `@layer components` and inside `:where()`: specificity zero. Pseudo-elements go after the `:where()`.
+- Behaviour only: layout that the component needs to work (`inline-flex` on a button, the grid of a disclosure's content, the hidden control inside a checkbox's label), `cursor`, `user-select`, `touch-action`, `pointer-events: none` on the disabled and the non-clickable, and the transitions wired with duration `0s` for the DS to set. Colours, sizes, borders, radii and durations are the DS's.
+- No custom properties as inputs. The two outputs, `--rib-slider-value` and `--rib-progress-value`, are percentages the library writes and the DS reads.
+- `Button.Label` and `Disclosure.Label` are trimmed with `text-box: trim-both cap alphabetic` and have no `overflow`: with the trim, a clip on the label cuts the descenders at the baseline (GPU raster, every engine). Ellipsis and clipped text animations go on a wrapper.
+- Where the platform is uneven, the base takes the Baseline feature and the rest degrades: `::details-content` with `allow-discrete` for the disclosure animation (not `interpolate-size`, Chrome-only), `field-sizing: content` for the text area, `display` and `overlay` transitions for the layer. Draw a layer's dim on the layer itself, not on `::backdrop`: only Chromium transitions `overlay`.
+
+## Decisions taken
+
+- Native `disabled` over "focusable while disabled": a tooltip on a disabled button is not worth losing the browser's handling of forms, radio groups and typing.
+- Popover and Layer follow margo-ui's model, not the `popover` attribute and `commandfor`: positioning by `placement` and `align` inside an anchor, dismiss from the library, children unmounted after the close animation. The native popover gives no way to keep the content unmounted while closed.
+- Tooltip is CSS only, shown on hover after 400ms and on focus at once, positioned absolutely: it doesn't flip or avoid the viewport edges.
+- Never hide a closed `<dialog>` with `visibility: hidden`: `showModal()` then cannot move the focus inside (Chromium, Firefox).
+- Left out on purpose: anything that is only a look (Callout, Card, Chip, Table), and the widgets that would need a state engine (Menu, Listbox, Combobox). Tabs, Field and Label are on hold until a project needs them.
+
+## Conventions
+
+- Relative imports end in `.js`, types are imported with `import type`.
+- Every component file starts with `"use client"`: they attach handlers and refs. A server/client split, as margo-ui has, is open.
+- React is a peer dependency. No dependencies.
+- Props are typed in `<name>.type.ts` and exported from the barrel.
+- No comments in the code unless asked.
+
+## Adding a component
+
+1. `src/<name>/<name>.tsx`, `<name>.type.ts`, `<name>.css`, and the helpers and hooks it needs.
+2. Export it, and its types, from `src/index.ts`; add its CSS to `exports` in `package.json`.
+3. `docs/components/<name>.md`, same layout as the others; link it in `README.md`.
+4. `npm run ts:check`.

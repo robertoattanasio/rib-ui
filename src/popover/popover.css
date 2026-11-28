@@ -1,0 +1,63 @@
+@layer components {
+  :where([data-anchor]:has(> [data-rib="popover"])) {
+    position: relative;
+    display: inline-block;
+    width: fit-content;
+  }
+
+  :where([data-rib="popover"]) {
+    position: absolute;
+    z-index: 20;
+    width: max-content;
+    margin: 0;
+    transition-property: opacity, translate, scale, visibility;
+    transition-duration: 0s;
+  }
+
+  :where([data-rib="popover"]:not([data-open])) {
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  :where([data-rib="popover"][data-placement="top"]) {
+    inset-block-end: calc(100% + 0.25em);
+  }
+
+  :where([data-rib="popover"][data-placement="bottom"]) {
+    inset-block-start: calc(100% + 0.25em);
+  }
+
+  :where([data-rib="popover"][data-placement="left"]) {
+    inset-inline-end: calc(100% + 0.25em);
+  }
+
+  :where([data-rib="popover"][data-placement="right"]) {
+    inset-inline-start: calc(100% + 0.25em);
+  }
+
+  :where([data-rib="popover"]:is([data-placement="top"], [data-placement="bottom"])[data-align="start"]) {
+    inset-inline-start: 0;
+  }
+
+  :where([data-rib="popover"]:is([data-placement="top"], [data-placement="bottom"])[data-align="center"]) {
+    inset-inline-start: 50%;
+    translate: -50% 0;
+  }
+
+  :where([data-rib="popover"]:is([data-placement="top"], [data-placement="bottom"])[data-align="end"]) {
+    inset-inline-end: 0;
+  }
+
+  :where([data-rib="popover"]:is([data-placement="left"], [data-placement="right"])[data-align="start"]) {
+    inset-block-start: 0;
+  }
+
+  :where([data-rib="popover"]:is([data-placement="left"], [data-placement="right"])[data-align="center"]) {
+    inset-block-start: 50%;
+    translate: 0 -50%;
+  }
+
+  :where([data-rib="popover"]:is([data-placement="left"], [data-placement="right"])[data-align="end"]) {
+    inset-block-end: 0;
+  }
+}

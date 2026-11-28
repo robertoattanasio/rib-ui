@@ -1,0 +1,31 @@
+@layer components {
+  :where([data-rib="input"]) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    cursor: text;
+  }
+
+  :where([data-rib="input"] [data-control]) {
+    min-width: 0;
+    flex: 1;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    outline-style: none;
+  }
+
+  :where([data-rib="input"] [data-icon]) {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  :where([data-rib="input"]:has([data-control]:disabled)),
+  :where([data-rib="input"]:has([data-control][data-clickable="false"])) {
+    cursor: default;
+    pointer-events: none;
+  }
+}

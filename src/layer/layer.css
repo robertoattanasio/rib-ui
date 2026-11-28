@@ -1,0 +1,33 @@
+@layer components {
+  :where([data-rib="layer"]) {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    overflow: clip;
+    width: 100dvw;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    place-items: center;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    outline-style: none;
+    transition-property: opacity, translate, scale, overlay, display;
+    transition-duration: 0s;
+    transition-behavior: allow-discrete;
+  }
+
+  :where([data-rib="layer"]:not([open])) {
+    pointer-events: none;
+  }
+
+  :where([data-rib="layer"])::backdrop {
+    transition-property: opacity, overlay, display;
+    transition-duration: 0s;
+    transition-behavior: allow-discrete;
+  }
+}

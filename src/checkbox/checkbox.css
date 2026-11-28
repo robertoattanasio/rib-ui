@@ -1,0 +1,41 @@
+@layer components {
+  :where([data-rib="checkbox"]) {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    cursor: pointer;
+    -webkit-user-select: none;
+    user-select: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :where([data-rib="checkbox"] [data-control]) {
+    position: absolute;
+    inset-inline-start: 0;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  :where([data-rib="checkbox"] [data-indicator]) {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+  }
+
+  :where([data-rib="checkbox"]:not(:has([data-control]:checked, [data-control]:indeterminate)) [data-indicator] > *) {
+    visibility: hidden;
+  }
+
+  :where([data-rib="checkbox"]:has([data-control]:disabled)),
+  :where([data-rib="checkbox"]:has([data-control][data-clickable="false"])) {
+    pointer-events: none;
+  }
+}

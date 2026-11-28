@@ -1,0 +1,38 @@
+@layer components {
+  :where([data-rib="button"]) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    white-space: nowrap;
+    cursor: pointer;
+    -webkit-user-select: none;
+    user-select: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :where([data-rib="button"]:disabled),
+  :where([data-rib="button"][aria-disabled="true"]),
+  :where([data-rib="button"][data-clickable="false"]) {
+    pointer-events: none;
+  }
+
+  :where([data-rib="button"] [data-icon]) {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  :where([data-rib="button"] [data-icon]:first-child) {
+    margin-inline-start: -0.25em;
+  }
+
+  :where([data-rib="button"] [data-icon]:last-child) {
+    margin-inline-end: -0.25em;
+  }
+
+  :where([data-rib="button"] [data-label]) {
+    min-width: 0;
+    text-box: trim-both cap alphabetic;
+  }
+}

@@ -1,0 +1,10 @@
+@layer components {
+  :where([data-rib="progress"]) {
+    overflow: clip;
+  }
+
+  :where([data-rib="progress"] > [data-indicator]) {
+    inline-size: var(--rib-progress-value);
+    block-size: 100%;
+  }
+}
