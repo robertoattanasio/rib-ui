@@ -30,5 +30,5 @@ See [scripts.md](./scripts.md) for what each script does.
 
 ## Requirements
 
-- Logged in to npm (`npm login`) with an account that can publish `react-rib`.
+- Logged in to npm (`npm login`) with an account that can publish `rib-ui`.
 - The package is public: `access` is `public` in `.changeset/config.json`.

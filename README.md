@@ -1,19 +1,19 @@
-# react-rib
+# rib-ui
 
 Unstyled React building blocks on the native elements. Each component gives the markup, the ARIA, the keyboard and the little JavaScript the browser doesn't, as named parts you compose, and a small CSS file of behaviour rules at zero specificity. The look is yours: a design system dresses the parts with its own classes.
 
-What a component holds is the browser's or yours: react-rib never keeps state.
+What a component holds is the browser's or yours: rib-ui never keeps state.
 
-Package: [npmjs.com/package/react-rib](https://www.npmjs.com/package/react-rib)
+Package: [npmjs.com/package/rib-ui](https://www.npmjs.com/package/rib-ui)
 
-Documentation: [react-rib.robertoattanasio.com](https://react-rib.robertoattanasio.com)
+Documentation: [rib-ui.robertoattanasio.com](https://rib-ui.robertoattanasio.com)
 
 Built on it: [margo-ui](https://github.com/robertoattanasio/margo-ui), the first design system that dresses these parts.
 
 ## Installation
 
 ```sh
-npm install react-rib
+npm install rib-ui
 ```
 
 React 19 is a peer dependency.
@@ -21,8 +21,8 @@ React 19 is a peer dependency.
 ## Usage
 
 ```tsx
-import { Button } from "react-rib";
-import "react-rib/button.css";
+import { Button } from "rib-ui";
+import "rib-ui/button.css";
 
 <Button className="btn" onClick={save}>
   <Button.Icon>
@@ -32,7 +32,7 @@ import "react-rib/button.css";
 </Button>;
 ```
 
-Import the CSS of every component you use: `react-rib/<name>.css`.
+Import the CSS of every component you use: `rib-ui/<name>.css`.
 
 ## Contract
 

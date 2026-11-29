@@ -1,4 +1,4 @@
-# react-rib
+# rib-ui
 
 Unstyled React building blocks on the native elements, for a design system to dress: `render`, compound parts, native state, and a CSS file of behaviour rules per component. Public package on npm.
 
@@ -27,7 +27,7 @@ src/
   <name>/
     <name>.tsx                  the component and its parts
     <name>.type.ts              its prop types
-    <name>.css                  its behaviour rules, exported as "react-rib/<name>.css"
+    <name>.css                  its behaviour rules, exported as "rib-ui/<name>.css"
     <name>.helper.ts            pure functions, when it has any
     <name>.hook.ts              hooks, when it has any
 docs/components/<name>.md

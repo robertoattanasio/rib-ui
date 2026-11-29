@@ -60,4 +60,4 @@ Stops at the first step that fails.
 | `changeset publish`      | publishes the version in `package.json` to npm and tags it       |
 | `git push --follow-tags` | pushes the commits and the tag                                   |
 
-Needs to be logged in to npm with an account that can publish `react-rib`.
+Needs to be logged in to npm with an account that can publish `rib-ui`.
