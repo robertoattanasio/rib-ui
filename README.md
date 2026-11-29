@@ -4,6 +4,12 @@ Unstyled React building blocks on the native elements. Each component gives the 
 
 What a component holds is the browser's or yours: react-rib never keeps state.
 
+Package: [npmjs.com/package/react-rib](https://www.npmjs.com/package/react-rib)
+
+Documentation: [react-rib.robertoattanasio.com](https://react-rib.robertoattanasio.com)
+
+Built on it: [margo-ui](https://github.com/robertoattanasio/margo-ui), the first design system that dresses these parts.
+
 ## Installation
 
 ```sh
@@ -38,13 +44,24 @@ Import the CSS of every component you use: `react-rib/<name>.css`.
 
 ## Components
 
-[Button](./docs/components/button.md), [ButtonGroup](./docs/components/button-group.md), [Checkbox](./docs/components/checkbox.md), [Radio](./docs/components/radio.md), [Toggle](./docs/components/toggle.md), [Slider](./docs/components/slider.md), [Progress](./docs/components/progress.md), [Input, TextArea, Select](./docs/components/input-textarea-select.md), [Disclosure](./docs/components/disclosure.md), [Tooltip](./docs/components/tooltip.md), [Popover](./docs/components/popover.md), [Layer](./docs/components/layer.md), [Chevron](./docs/components/chevron.md).
+- [Button](./docs/components/button.md)
+- [ButtonGroup](./docs/components/button-group.md)
+- [Checkbox](./docs/components/checkbox.md)
+- [Chevron](./docs/components/chevron.md)
+- [Disclosure](./docs/components/disclosure.md)
+- [Input, TextArea, Select](./docs/components/input-textarea-select.md)
+- [Layer](./docs/components/layer.md)
+- [Popover](./docs/components/popover.md)
+- [Progress](./docs/components/progress.md)
+- [Radio](./docs/components/radio.md)
+- [Slider](./docs/components/slider.md)
+- [Toggle](./docs/components/toggle.md)
+- [Tooltip](./docs/components/tooltip.md)
 
-## Docs
+## Scripts
 
-- [docs/components/](./docs/components/): one file per component.
-- [docs/scripts.md](./docs/scripts.md), [docs/release.md](./docs/release.md).
+For the available project scripts and what they do, see [docs/scripts.md](./docs/scripts.md). Releases follow [docs/release.md](./docs/release.md).
 
 ## License
 
-MIT
+[MIT](./LICENSE)

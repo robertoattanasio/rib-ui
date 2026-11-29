@@ -23,14 +23,6 @@
     flex-shrink: 0;
   }
 
-  :where([data-rib="button"] [data-icon]:first-child) {
-    margin-inline-start: -0.25em;
-  }
-
-  :where([data-rib="button"] [data-icon]:last-child) {
-    margin-inline-end: -0.25em;
-  }
-
   :where([data-rib="button"] [data-label]) {
     min-width: 0;
     text-box: trim-both cap alphabetic;

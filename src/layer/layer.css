@@ -16,18 +16,16 @@
     background: transparent;
     color: inherit;
     outline-style: none;
-    transition-property: opacity, translate, scale, overlay, display;
+    transition-property: opacity, translate, scale;
     transition-duration: 0s;
-    transition-behavior: allow-discrete;
   }
 
-  :where([data-rib="layer"]:not([open])) {
+  :where([data-rib="layer"]:not([data-open])) {
     pointer-events: none;
   }
 
   :where([data-rib="layer"])::backdrop {
-    transition-property: opacity, overlay, display;
+    transition-property: opacity;
     transition-duration: 0s;
-    transition-behavior: allow-discrete;
   }
 }

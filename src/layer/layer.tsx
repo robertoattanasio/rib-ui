@@ -23,6 +23,14 @@ export const Layer = ({ render, open = false, onClose, dismissible = true, child
   return renderElement({
     render,
     fallback: <dialog />,
-    props: { ref, "data-rib": "layer", onClick: handleClick, onCancel: handleCancel, children: content, ...rest },
+    props: {
+      ref,
+      "data-rib": "layer",
+      "data-open": open || undefined,
+      onClick: handleClick,
+      onCancel: handleCancel,
+      children: content,
+      ...rest,
+    },
   });
 };

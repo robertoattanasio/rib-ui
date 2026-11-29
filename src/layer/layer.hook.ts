@@ -27,9 +27,13 @@ export const useLayerPresence = ({ open, children }: { open: boolean; children: 
     if (open && !layer.open) layer.showModal();
     if (open || !layer.open) return;
 
-    layer.close();
-
-    return waitForAnimations({ element: layer, onDone: () => setIsMounted(false) });
+    return waitForAnimations({
+      element: layer,
+      onDone: () => {
+        layer.close();
+        setIsMounted(false);
+      },
+    });
   }, [open]);
 
   return { ref, content: isMounted ? childrenRef.current : null };

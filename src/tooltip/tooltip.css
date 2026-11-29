@@ -39,7 +39,7 @@
     translate: 0 -50%;
   }
 
-  :where([data-rib="tooltip"]:focus-within > [data-content]) {
+  :where([data-rib="tooltip"]:has(:focus-visible) > [data-content]) {
     opacity: 1;
   }
 

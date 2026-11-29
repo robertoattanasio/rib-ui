@@ -1,6 +1,6 @@
 {
   "name": "react-rib",
-  "version": "0.1.0",
+  "version": "0.0.0",
   "description": "Unstyled React building blocks on the native elements: render, compound parts, native state and a CSS file of behaviour per component, for a design system to dress.",
   "keywords": [
     "react",
@@ -15,7 +15,7 @@
   ],
   "license": "MIT",
   "author": "Roberto Attanasio",
-  "homepage": "https://github.com/robertoattanasio/react-rib#readme",
+  "homepage": "https://react-rib.robertoattanasio.com",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/robertoattanasio/react-rib.git"

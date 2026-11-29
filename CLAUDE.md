@@ -4,7 +4,7 @@ Unstyled React building blocks on the native elements, for a design system to dr
 
 ## Docs
 
-- [README.md](./README.md): what it is, install, the contract, links to the docs.
+- [README.md](./README.md): what it is, install, the contract, the list of components, links to the docs.
 - [docs/](./docs/): one file per component in `docs/components/`, plus [scripts.md](./docs/scripts.md) and [release.md](./docs/release.md).
 
 Read the component's doc before changing it. When a prop, a part, an attribute or a CSS rule changes, update its doc in the same change.
@@ -60,7 +60,7 @@ docs/components/<name>.md
 ## CSS
 
 - One file per component, every rule in `@layer components` and inside `:where()`: specificity zero. Pseudo-elements go after the `:where()`.
-- Behaviour only: layout that the component needs to work (`inline-flex` on a button, the grid of a disclosure's content, the hidden control inside a checkbox's label), `cursor`, `user-select`, `touch-action`, `pointer-events: none` on the disabled and the non-clickable, and the transitions wired with duration `0s` for the DS to set. Colours, sizes, borders, radii and durations are the DS's.
+- No optical tuning: an icon gets no margin, the DS balances it where it wants. Behaviour only: layout that the component needs to work (`inline-flex` on a button, the grid of a disclosure's content, the hidden control inside a checkbox's label), `cursor`, `user-select`, `touch-action`, `pointer-events: none` on the disabled and the non-clickable, and the transitions wired with duration `0s` for the DS to set. Colours, sizes, borders, radii and durations are the DS's.
 - No custom properties as inputs. The two outputs, `--rib-slider-value` and `--rib-progress-value`, are percentages the library writes and the DS reads.
 - `Button.Label` and `Disclosure.Label` are trimmed with `text-box: trim-both cap alphabetic` and have no `overflow`: with the trim, a clip on the label cuts the descenders at the baseline (GPU raster, every engine). Ellipsis and clipped text animations go on a wrapper.
 - Where the platform is uneven, the base takes the Baseline feature and the rest degrades: `::details-content` with `allow-discrete` for the disclosure animation (not `interpolate-size`, Chrome-only), `field-sizing: content` for the text area, `display` and `overlay` transitions for the layer. Draw a layer's dim on the layer itself, not on `::backdrop`: only Chromium transitions `overlay`.
