@@ -1,5 +1,11 @@
 # rib-ui
 
+## 0.3.0
+
+### Minor Changes
+
+- `Toggle.Thumb` moves with `translate` instead of `margin-inline-start: auto`, so a design system can animate it: set `transition-duration` on the thumb. The track is now a size container and needs a width.
+
 ## 0.2.0
 
 ### Minor Changes

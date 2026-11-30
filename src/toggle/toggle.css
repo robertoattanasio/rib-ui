@@ -27,10 +27,20 @@
     display: inline-flex;
     flex-shrink: 0;
     align-items: center;
+    container-type: inline-size;
+  }
+
+  :where([data-rib="toggle"] [data-thumb]) {
+    transition-property: translate;
+    transition-duration: 0s;
   }
 
   :where([data-rib="toggle"]:has([data-control]:checked) [data-thumb]) {
-    margin-inline-start: auto;
+    translate: calc(100cqi - 100%) 0;
+  }
+
+  :where([data-rib="toggle"]:has([data-control]:checked) [data-thumb]:dir(rtl)) {
+    translate: calc(100% - 100cqi) 0;
   }
 
   :where([data-rib="toggle"]:has([data-control]:disabled)),
