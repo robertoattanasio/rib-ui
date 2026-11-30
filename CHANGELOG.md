@@ -1,5 +1,11 @@
 # rib-ui
 
+## 0.2.0
+
+### Minor Changes
+
+- The CSS moves from `@layer components` to the sub-layer `@layer components.rib`. Your rules still win, unlayered, in `components` or in `utilities`; a design system can now write in its own sub-layer after rib-ui (`@layer components.rib, components.margo;`), so the order of its imports never matters. `DisclosureIconProps` and `DisclosureLabelProps` are now exported.
+
 ## 0.1.0
 
 ### Minor Changes

@@ -1,4 +1,4 @@
-@layer components {
+@layer components.rib {
   :where([data-rib="select"]) {
     display: inline-grid;
     grid-template-areas: "field";

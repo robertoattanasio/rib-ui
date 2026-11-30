@@ -40,7 +40,8 @@ Import the CSS of every component you use: `rib-ui/<name>.css`.
 - `clickable`: `false` makes the element non-interactive and takes it out of the tab order, with no visual change.
 - `disabled`: native. A native control gets the `disabled` attribute and the browser does the rest. An element with no native `disabled`, such as a `div` rendered as a button, gets the same behaviour from the library: `aria-disabled="true"`, `tabindex="-1"`, click and keys blocked.
 - Every component carries `data-rib="<name>"` on its root and `data-<part>` on its parts. States are the native ones: `:disabled`, `:checked`, `[open]`, `aria-expanded`, `aria-pressed`.
-- Every rule of the CSS sits in `@layer components`, wrapped in `:where()`: any rule of yours wins, whatever its specificity and the order of the stylesheets. No custom properties to learn: override the rule.
+- Every rule of the CSS sits in `@layer components.rib`, a sub-layer of `components`, wrapped in `:where()`. Any rule of yours wins, whatever its specificity and the order of the stylesheets: unlayered, in `@layer components` itself, or in Tailwind's `utilities`. No custom properties to learn: override the rule.
+- A design system built on rib-ui writes in its own sub-layer and states the order once, at the top of each stylesheet: `@layer components.rib, components.margo;`. Its rules then always come after rib-ui's, however its stylesheets are imported.
 
 ## Components
 

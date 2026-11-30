@@ -34,6 +34,8 @@ export type {
 export type {
   DisclosureProps,
   DisclosureTriggerProps,
+  DisclosureIconProps,
+  DisclosureLabelProps,
   DisclosureContentProps,
 } from "./disclosure/disclosure.type.js";
 export type {

@@ -59,7 +59,7 @@ docs/components/<name>.md
 
 ## CSS
 
-- One file per component, every rule in `@layer components` and inside `:where()`: specificity zero. Pseudo-elements go after the `:where()`.
+- One file per component, every rule in `@layer components.rib` and inside `:where()`: specificity zero. The sub-layer lets a design system put its own rules in a later sub-layer (`components.margo`), so the order of the imports never decides between rib-ui and the DS; a consumer's rules in `components` itself still win over both. Pseudo-elements go after the `:where()`.
 - No optical tuning: an icon gets no margin, the DS balances it where it wants. Behaviour only: layout that the component needs to work (`inline-flex` on a button, the grid of a disclosure's content, the hidden control inside a checkbox's label), `cursor`, `user-select`, `touch-action`, `pointer-events: none` on the disabled and the non-clickable, and the transitions wired with duration `0s` for the DS to set. Colours, sizes, borders, radii and durations are the DS's.
 - No custom properties as inputs. The two outputs, `--rib-slider-value` and `--rib-progress-value`, are percentages the library writes and the DS reads.
 - `Button.Label` and `Disclosure.Label` are trimmed with `text-box: trim-both cap alphabetic` and have no `overflow`: with the trim, a clip on the label cuts the descenders at the baseline (GPU raster, every engine). Ellipsis and clipped text animations go on a wrapper.

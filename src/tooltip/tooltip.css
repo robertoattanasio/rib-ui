@@ -1,4 +1,4 @@
-@layer components {
+@layer components.rib {
   :where([data-rib="tooltip"]) {
     position: relative;
     display: inline-block;
