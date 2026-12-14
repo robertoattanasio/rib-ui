@@ -1,4 +1,4 @@
-# rib-ui
+# Rib UI
 
 Unstyled React building blocks on the native elements. Each component gives the markup, the ARIA, the keyboard and the little JavaScript the browser doesn't, as named parts you compose, and a small CSS file of behaviour rules at zero specificity. The look is yours: a design system dresses the parts with its own classes.
 
