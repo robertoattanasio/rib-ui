@@ -1,0 +1,56 @@
+# Input
+
+A text field: a box that holds a native `<input>` and its icons.
+
+```ts
+Input(props: InputProps): ReactElement
+Input.Control(props: InputControlProps): ReactElement
+Input.Icon(props: InputIconProps): ReactElement
+```
+
+| Prop     | Type           | Required | Default |                                               |
+| -------- | -------------- | -------- | ------- | --------------------------------------------- |
+| `render` | `ReactElement` |          |         | the element to render in place of the `<div>` |
+
+Every other prop of `<div>` is passed on. Types: `InputProps`, `InputControlProps`, `InputIconProps`.
+
+## Parts
+
+### Input.Control
+
+The native `<input>`, with `data-control`. `type`, `value`, `onChange`, `placeholder`, `disabled` and the rest are the native ones.
+
+| Prop        | Type           | Required | Default |                                                                    |
+| ----------- | -------------- | -------- | ------- | ------------------------------------------------------------------ |
+| `render`    | `ReactElement` |          |         | the element to render in place of the `<input>`                    |
+| `clickable` | `boolean`      |          | `true`  | `false` makes it non-interactive and takes it out of the tab order |
+
+### Input.Icon
+
+A `<span>` with `aria-hidden` and `data-icon`.
+
+| Prop     | Type           | Required | Default |                                                |
+| -------- | -------------- | -------- | ------- | ---------------------------------------------- |
+| `render` | `ReactElement` |          |         | the element to render in place of the `<span>` |
+
+## Behavior
+
+- The root carries `data-rib="input"`. Import `rib-ui/input.css`.
+- The box is the field: give it the border, the padding and the focus ring, through `:has([data-control]:focus-visible)`. Inside it the control is bare: no margin, border, padding, background or outline, and it inherits the colour and the font.
+- The box is an `inline-flex` row with a `0.5em` gap and a text cursor. Icons sit in the JSX order, before or after the control. Anything else, such as a clear button, goes in the box as a child.
+- A click on the box focuses the control, unless the click lands on the control, a button, a link or a label, or the control is disabled. Passing your own `onClick` to the box replaces this.
+- A disabled or non-clickable control gives the box `pointer-events: none` and the default cursor: style a disabled field through `:has([data-control]:disabled)`.
+
+## Example
+
+```tsx
+import { Input } from "rib-ui";
+import "rib-ui/input.css";
+
+<Input className="field">
+  <Input.Icon>
+    <SearchIcon />
+  </Input.Icon>
+  <Input.Control type="search" placeholder="Search" aria-label="Search" />
+</Input>;
+```

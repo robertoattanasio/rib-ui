@@ -5,7 +5,7 @@ Unstyled React building blocks on the native elements, for a design system to dr
 ## Docs
 
 - [README.md](./README.md): what it is, install, the contract, the list of components, links to the docs.
-- [docs/](./docs/): one file per component in `docs/components/`, plus [scripts.md](./docs/scripts.md) and [release.md](./docs/release.md).
+- [docs/](./docs/): one file per component, flat and in kebab-case (`docs/button-group.md`), plus [scripts.md](./docs/scripts.md) and [release.md](./docs/release.md).
 
 Read the component's doc before changing it. When a prop, a part, an attribute or a CSS rule changes, update its doc in the same change.
 
@@ -30,7 +30,7 @@ src/
     <name>.css                  its behaviour rules, exported as "rib-ui/<name>.css"
     <name>.helper.ts            pure functions, when it has any
     <name>.hook.ts              hooks, when it has any
-docs/components/<name>.md
+docs/<name>.md
 ```
 
 ## Naming
@@ -85,5 +85,5 @@ docs/components/<name>.md
 
 1. `src/<name>/<name>.tsx`, `<name>.type.ts`, `<name>.css`, and the helpers and hooks it needs.
 2. Export it, and its types, from `src/index.ts`; add its CSS to `exports` in `package.json`.
-3. `docs/components/<name>.md`, same layout as the others; link it in `README.md`.
+3. `docs/<name>.md`, same layout as the others (see `docs/library-doc.md` in dev.robertoattanasio.com); link it in `README.md`.
 4. `npm run ts:check`.

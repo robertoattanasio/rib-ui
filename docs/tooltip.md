@@ -1,0 +1,51 @@
+# Tooltip
+
+A bubble shown next to its trigger on hover and on keyboard focus, with CSS only.
+
+```ts
+Tooltip(props: TooltipProps): ReactElement
+Tooltip.Content(props: TooltipContentProps): ReactElement
+```
+
+| Prop     | Type           | Required | Default |                                                |
+| -------- | -------------- | -------- | ------- | ---------------------------------------------- |
+| `render` | `ReactElement` |          |         | the element to render in place of the `<span>` |
+
+Every other prop of `<span>` is passed on. Types: `TooltipProps`, `TooltipContentProps`.
+
+## Parts
+
+### Tooltip.Content
+
+A `<span>` with `role="tooltip"`, `data-content` and `data-placement`: the bubble.
+
+| Prop        | Type                                     | Required | Default |                                                |
+| ----------- | ---------------------------------------- | -------- | ------- | ---------------------------------------------- |
+| `render`    | `ReactElement`                           |          |         | the element to render in place of the `<span>` |
+| `placement` | `"top" \| "right" \| "bottom" \| "left"` |          | `"top"` | the side of the trigger it shows on            |
+
+## Behavior
+
+- The root carries `data-rib="tooltip"` and wraps the trigger and the content. Import `rib-ui/tooltip.css`.
+- `Tooltip.Content` must be a direct child of the root. It is positioned absolutely, `0.25em` from the trigger, centred on it with `inset` and `translate`, on one line (`white-space: nowrap`), and it lets the pointer through. A margin you set moves it off centre: set the distance by overriding `inset`.
+- It shows on hover, where the device has hover, after 400ms, and at once while something inside the root has a visible focus (`:focus-visible`: the keyboard, not a click). There is no state and no JavaScript.
+- Hidden, it has `opacity: 0`: fade it with a transition on `opacity`. The 400ms come from `transition-delay` and go away on leave, so it hides without a delay.
+- It doesn't flip or move to stay on screen.
+- Give `Tooltip.Content` an `id` and the trigger `aria-describedby` with it, so a screen reader reads the tooltip with the trigger.
+
+## Example
+
+```tsx
+import { Button, Tooltip } from "rib-ui";
+import "rib-ui/button.css";
+import "rib-ui/tooltip.css";
+
+<Tooltip>
+  <Button aria-describedby="save-tip" onClick={save}>
+    <Button.Label>Save</Button.Label>
+  </Button>
+  <Tooltip.Content id="save-tip" placement="bottom" className="tooltip">
+    Saves a draft
+  </Tooltip.Content>
+</Tooltip>;
+```

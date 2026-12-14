@@ -1,0 +1,49 @@
+# ButtonGroup
+
+A row of buttons, each of which can be pressed.
+
+```ts
+ButtonGroup(props: ButtonGroupProps): ReactElement
+ButtonGroup.Item(props: ButtonGroupItemProps): ReactElement
+```
+
+| Prop     | Type           | Required | Default |                                               |
+| -------- | -------------- | -------- | ------- | --------------------------------------------- |
+| `render` | `ReactElement` |          |         | the element to render in place of the `<div>` |
+
+Every other prop of `<div>` is passed on. Types: `ButtonGroupProps`, `ButtonGroupItemProps`.
+
+## Parts
+
+### ButtonGroup.Item
+
+A [Button](./button.md) with `data-item`, and every prop of a `Button`.
+
+| Prop      | Type      | Required | Default |                     |
+| --------- | --------- | -------- | ------- | ------------------- |
+| `pressed` | `boolean` |          |         | sets `aria-pressed` |
+
+## Behavior
+
+- The root is a `<div>` with `role="group"` and `data-rib="button-group"`: give it an `aria-label`. Import `rib-ui/button-group.css` and `rib-ui/button.css`.
+- An item renders `aria-pressed` only when `pressed` is given: style the current one through `[aria-pressed="true"]`.
+- An item's content is `Button.Icon` and `Button.Label`.
+- Every item is in the tab order, as the browser does with buttons.
+- The CSS makes the root an `inline-flex` row no wider than its container, with items stretched to the same height and allowed to shrink. Joining, equal widths and radii are yours.
+
+## Example
+
+```tsx
+import { Button, ButtonGroup } from "rib-ui";
+import "rib-ui/button.css";
+import "rib-ui/button-group.css";
+
+<ButtonGroup aria-label="View">
+  <ButtonGroup.Item pressed={view === "list"} onClick={() => setView("list")}>
+    <Button.Label>List</Button.Label>
+  </ButtonGroup.Item>
+  <ButtonGroup.Item pressed={view === "grid"} onClick={() => setView("grid")}>
+    <Button.Label>Grid</Button.Label>
+  </ButtonGroup.Item>
+</ButtonGroup>;
+```

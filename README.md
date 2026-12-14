@@ -6,7 +6,7 @@ What a component holds is the browser's or yours: rib-ui never keeps state.
 
 Package: [npmjs.com/package/rib-ui](https://www.npmjs.com/package/rib-ui)
 
-Documentation: [rib-ui.robertoattanasio.com](https://rib-ui.robertoattanasio.com)
+Documentation: [dev.robertoattanasio.com/en/rib-ui](https://dev.robertoattanasio.com/en/rib-ui)
 
 Built on it: [margo-ui](https://github.com/robertoattanasio/margo-ui), the first design system that dresses these parts.
 
@@ -32,32 +32,39 @@ import "rib-ui/button.css";
 </Button>;
 ```
 
-Import the CSS of every component you use: `rib-ui/<name>.css`.
+Import the CSS of every component you use: `rib-ui/<name>.css`. `ButtonGroup.Item` and `Popover.Trigger` are buttons and need `rib-ui/button.css` too; `Chevron` has no CSS.
 
 ## Contract
 
-- `render`: the element to render in place of the default one, `render={<a href="/docs" />}`. Props, `className`, `style`, handlers and refs are merged.
-- `clickable`: `false` makes the element non-interactive and takes it out of the tab order, with no visual change.
-- `disabled`: native. A native control gets the `disabled` attribute and the browser does the rest. An element with no native `disabled`, such as a `div` rendered as a button, gets the same behaviour from the library: `aria-disabled="true"`, `tabindex="-1"`, click and keys blocked.
-- Every component carries `data-rib="<name>"` on its root and `data-<part>` on its parts. States are the native ones: `:disabled`, `:checked`, `[open]`, `aria-expanded`, `aria-pressed`.
+- `render`: the element to render in place of the default one, `render={<a href="/docs" />}`. Props, `className`, `style`, handlers and refs are merged, and the element's own props win. See [renderElement](./docs/render-element.md).
+- `clickable`: `false` adds `data-clickable="false"`, takes the element out of the tab order and blocks click, pointer down, mouse down, Enter and Space, with no visual change. Each page lists the parts that take it.
+- `disabled`: native. A native control gets the `disabled` attribute and the browser does the rest. A `Button` rendered as an element with no native `disabled`, such as a `div`, gets the same behaviour from the library: `aria-disabled="true"`, `tabindex="-1"`, click and keys blocked.
+- Every component carries `data-rib="<name>"` on its root and `data-<part>` on its parts. States are the native ones, `:disabled`, `:checked`, `[open]`, `aria-expanded`, `aria-pressed`, plus `data-open` on an open `Popover` or `Layer` and `data-indeterminate` on a `Progress` with no value.
 - Every rule of the CSS sits in `@layer components.rib`, a sub-layer of `components`, wrapped in `:where()`. Any rule of yours wins, whatever its specificity and the order of the stylesheets: unlayered, in `@layer components` itself, or in Tailwind's `utilities`. No custom properties to learn: override the rule.
 - A design system built on rib-ui writes in its own sub-layer and states the order once, at the top of each stylesheet: `@layer components.rib, components.margo;`. Its rules then always come after rib-ui's, however its stylesheets are imported.
 
 ## Components
 
-- [Button](./docs/components/button.md)
-- [ButtonGroup](./docs/components/button-group.md)
-- [Checkbox](./docs/components/checkbox.md)
-- [Chevron](./docs/components/chevron.md)
-- [Disclosure](./docs/components/disclosure.md)
-- [Input, TextArea, Select](./docs/components/input-textarea-select.md)
-- [Layer](./docs/components/layer.md)
-- [Popover](./docs/components/popover.md)
-- [Progress](./docs/components/progress.md)
-- [Radio](./docs/components/radio.md)
-- [Slider](./docs/components/slider.md)
-- [Toggle](./docs/components/toggle.md)
-- [Tooltip](./docs/components/tooltip.md)
+- [Button](./docs/button.md): a button with an icon and a label, or any element made to act as one
+- [ButtonGroup](./docs/button-group.md): a row of buttons that can be pressed
+- [Checkbox](./docs/checkbox.md): a native checkbox inside a label, with a box you draw
+- [Chevron](./docs/chevron.md): the one icon the library ships
+- [Disclosure](./docs/disclosure.md): a native `<details>` with a timed open and close
+- [Input](./docs/input.md): a box around a native `<input>` and its icons
+- [Layer](./docs/layer.md): a modal `<dialog>` over the whole page
+- [Popover](./docs/popover.md): a panel next to its trigger, dismissed on Escape and on a click outside
+- [Progress](./docs/progress.md): a progress bar filled by a CSS custom property
+- [Radio](./docs/radio.md): a native radio button inside a label, with a dot you draw
+- [Select](./docs/select.md): a native `<select>` in a box, with an icon in place of the arrow
+- [Slider](./docs/slider.md): a native range input that tells CSS where its value sits
+- [TextArea](./docs/text-area.md): a box around a native `<textarea>` that grows with its content
+- [Toggle](./docs/toggle.md): a switch with a track and a thumb you draw
+- [Tooltip](./docs/tooltip.md): a bubble on hover and keyboard focus, CSS only
+
+## Helpers
+
+- [renderElement](./docs/render-element.md): renders a default element, or the one in `render`, with props merged into it
+- [mergeProps](./docs/merge-props.md): merges two sets of props the way `render` does
 
 ## Scripts
 

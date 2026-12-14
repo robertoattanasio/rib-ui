@@ -15,7 +15,7 @@
   ],
   "license": "MIT",
   "author": "Roberto Attanasio",
-  "homepage": "https://rib-ui.robertoattanasio.com",
+  "homepage": "https://dev.robertoattanasio.com/en/rib-ui",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/robertoattanasio/rib-ui.git"
@@ -28,7 +28,8 @@
   "types": "./dist/index.d.ts",
   "files": [
     "dist",
-    "src"
+    "src",
+    "docs"
   ],
   "workspaces": [
     "."
@@ -57,7 +58,10 @@
     "./slider.css": "./src/slider/slider.css",
     "./text-area.css": "./src/text-area/text-area.css",
     "./toggle.css": "./src/toggle/toggle.css",
-    "./tooltip.css": "./src/tooltip/tooltip.css"
+    "./tooltip.css": "./src/tooltip/tooltip.css",
+    "./README.md": "./README.md",
+    "./docs/*": "./docs/*",
+    "./package.json": "./package.json"
   },
   "scripts": {
     "ts:check": "tsc --noEmit",
