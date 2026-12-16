@@ -1,0 +1,34 @@
+@layer components.rib {
+  :where([data-button]) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    white-space: nowrap;
+    cursor: pointer;
+    -webkit-user-select: none;
+    user-select: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :where([data-button]:disabled),
+  :where([data-button][aria-disabled="true"]),
+  :where([data-button][data-clickable="false"]) {
+    pointer-events: none;
+  }
+
+  :where([data-button] [data-button-icon]) {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  :where([data-button] [data-button-label]) {
+    min-width: 0;
+    text-box: trim-both cap alphabetic;
+  }
+
+  :where(:is([data-button], [data-button-icon], [data-button-label])[data-clickable="false"]) {
+    pointer-events: none;
+  }
+}

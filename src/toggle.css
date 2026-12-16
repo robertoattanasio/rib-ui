@@ -1,0 +1,54 @@
+@layer components.rib {
+  :where([data-toggle]) {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    cursor: pointer;
+    -webkit-user-select: none;
+    user-select: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :where([data-toggle] [data-toggle-control]) {
+    position: absolute;
+    inset-inline-start: 0;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  :where([data-toggle] [data-toggle-track]) {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    container-type: inline-size;
+  }
+
+  :where([data-toggle] [data-toggle-thumb]) {
+    transition-property: translate;
+    transition-duration: 0s;
+  }
+
+  :where([data-toggle]:has([data-toggle-control]:checked) [data-toggle-thumb]) {
+    translate: calc(100cqi - 100%) 0;
+  }
+
+  :where([data-toggle]:has([data-toggle-control]:checked) [data-toggle-thumb]:dir(rtl)) {
+    translate: calc(100% - 100cqi) 0;
+  }
+
+  :where([data-toggle]:has([data-toggle-control]:disabled)),
+  :where([data-toggle]:has([data-toggle-control][data-clickable="false"])) {
+    pointer-events: none;
+  }
+
+  :where(:is([data-toggle], [data-toggle-control], [data-toggle-track], [data-toggle-thumb])[data-clickable="false"]) {
+    pointer-events: none;
+  }
+}

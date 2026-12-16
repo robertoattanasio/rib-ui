@@ -1,0 +1,34 @@
+@layer components.rib {
+  :where([data-layer]) {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    overflow: clip;
+    width: 100dvw;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    place-items: center;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    outline-style: none;
+    transition-property: opacity, translate, scale;
+    transition-duration: 0s;
+  }
+
+  :where([data-layer][open]) {
+    display: grid;
+  }
+
+  :where([data-layer]:not([data-layer-open])) {
+    pointer-events: none;
+  }
+
+  :where([data-layer])::backdrop {
+    transition-property: opacity;
+    transition-duration: 0s;
+  }
+}

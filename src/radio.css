@@ -1,0 +1,45 @@
+@layer components.rib {
+  :where([data-radio]) {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    cursor: pointer;
+    -webkit-user-select: none;
+    user-select: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :where([data-radio] [data-radio-control]) {
+    position: absolute;
+    inset-inline-start: 0;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  :where([data-radio] [data-radio-indicator]) {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+  }
+
+  :where([data-radio]:not(:has([data-radio-control]:checked)) [data-radio-indicator] > *) {
+    visibility: hidden;
+  }
+
+  :where([data-radio]:has([data-radio-control]:disabled)),
+  :where([data-radio]:has([data-radio-control][data-clickable="false"])) {
+    pointer-events: none;
+  }
+
+  :where(:is([data-radio], [data-radio-control], [data-radio-indicator])[data-clickable="false"]) {
+    pointer-events: none;
+  }
+}

@@ -9,9 +9,10 @@ Toggle.Track(props: ToggleTrackProps): ReactElement
 Toggle.Thumb(props: ToggleThumbProps): ReactElement
 ```
 
-| Prop     | Type           | Required | Default |                                                 |
-| -------- | -------------- | -------- | ------- | ----------------------------------------------- |
-| `render` | `ReactElement` |          |         | the element to render in place of the `<label>` |
+| Prop        | Type           | Required | Default |                                                                    |
+| ----------- | -------------- | -------- | ------- | ------------------------------------------------------------------ |
+| `render`    | `ReactElement` |          |         | the element to render in place of the `<label>`                    |
+| `clickable` | `boolean`      |          | `true`  | `false` makes it non-interactive and takes it out of the tab order |
 
 Every other prop of `<label>` is passed on. Types: `ToggleProps`, `ToggleControlProps`, `ToggleTrackProps`, `ToggleThumbProps`.
 
@@ -19,7 +20,7 @@ Every other prop of `<label>` is passed on. Types: `ToggleProps`, `ToggleControl
 
 ### Toggle.Control
 
-An `<input type="checkbox" role="switch">`, with `data-control`. `checked`, `defaultChecked`, `onChange` and `disabled` are the native ones.
+An `<input type="checkbox" role="switch">`, with `data-toggle-control`. `checked`, `defaultChecked`, `onChange` and `disabled` are the native ones.
 
 | Prop        | Type           | Required | Default |                                                                    |
 | ----------- | -------------- | -------- | ------- | ------------------------------------------------------------------ |
@@ -28,23 +29,25 @@ An `<input type="checkbox" role="switch">`, with `data-control`. `checked`, `def
 
 ### Toggle.Track
 
-A `<span>` with `aria-hidden` and `data-track`, which holds the thumb.
+A `<span>` with `aria-hidden` and `data-toggle-track`, which holds the thumb.
 
-| Prop     | Type           | Required | Default |                                                |
-| -------- | -------------- | -------- | ------- | ---------------------------------------------- |
-| `render` | `ReactElement` |          |         | the element to render in place of the `<span>` |
+| Prop        | Type           | Required | Default |                                                                    |
+| ----------- | -------------- | -------- | ------- | ------------------------------------------------------------------ |
+| `render`    | `ReactElement` |          |         | the element to render in place of the `<span>`                     |
+| `clickable` | `boolean`      |          | `true`  | `false` makes it non-interactive and takes it out of the tab order |
 
 ### Toggle.Thumb
 
-A `<span>` with `data-thumb`, which moves to the end of the track when checked.
+A `<span>` with `data-toggle-thumb`, which moves to the end of the track when checked.
 
-| Prop     | Type           | Required | Default |                                                |
-| -------- | -------------- | -------- | ------- | ---------------------------------------------- |
-| `render` | `ReactElement` |          |         | the element to render in place of the `<span>` |
+| Prop        | Type           | Required | Default |                                                                    |
+| ----------- | -------------- | -------- | ------- | ------------------------------------------------------------------ |
+| `render`    | `ReactElement` |          |         | the element to render in place of the `<span>`                     |
+| `clickable` | `boolean`      |          | `true`  | `false` makes it non-interactive and takes it out of the tab order |
 
 ## Behavior
 
-- The root carries `data-rib="toggle"`. Import `rib-ui/toggle.css`.
+- The root carries `data-toggle`. Import `rib-ui/toggle.css`.
 - The same rules as [Checkbox](./checkbox.md): inside the root the control is visually hidden but focusable, alone it is a plain visible input, and the parts are styled through `:has()` on the root.
 - The thumb moves with `translate`, by the inner width of the track minus its own: the track is a size container (`container-type: inline-size`) and the checked thumb sits at `calc(100cqi - 100%)`, mirrored in right-to-left. Give the track a width: as a container, it takes none from its content.
 - The move is wired as a transition of `translate` with duration `0s`: set `transition-duration` on `Toggle.Thumb` to animate it.

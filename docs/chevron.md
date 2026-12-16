@@ -10,7 +10,7 @@ Every prop of `<svg>` is passed on and wins over the defaults below. Type: `Chev
 
 ## Behavior
 
-- An `<svg>` of `1em` by `1em`, stroked with `currentColor`, with `aria-hidden="true"` and `data-chevron`. It has no `data-rib` and no CSS file.
+- An `<svg>` of `1em` by `1em`, stroked with `currentColor`, with `aria-hidden="true"` and `data-chevron`. It has no CSS file.
 - It is the default content of `Disclosure.Icon` and `Select.Icon`.
 - It points down: turn it with a rotation of your own to point it elsewhere.
 

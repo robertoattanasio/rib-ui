@@ -1,0 +1,15 @@
+@layer components.rib {
+  :where([data-button-group]) {
+    display: inline-flex;
+    max-width: 100%;
+    align-items: stretch;
+  }
+
+  :where([data-button-group] > [data-button-group-item]) {
+    min-width: 0;
+  }
+
+  :where(:is([data-button-group], [data-button-group-item])[data-clickable="false"]) {
+    pointer-events: none;
+  }
+}

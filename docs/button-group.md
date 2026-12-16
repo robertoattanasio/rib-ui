@@ -7,9 +7,10 @@ ButtonGroup(props: ButtonGroupProps): ReactElement
 ButtonGroup.Item(props: ButtonGroupItemProps): ReactElement
 ```
 
-| Prop     | Type           | Required | Default |                                               |
-| -------- | -------------- | -------- | ------- | --------------------------------------------- |
-| `render` | `ReactElement` |          |         | the element to render in place of the `<div>` |
+| Prop        | Type           | Required | Default |                                                                    |
+| ----------- | -------------- | -------- | ------- | ------------------------------------------------------------------ |
+| `render`    | `ReactElement` |          |         | the element to render in place of the `<div>`                      |
+| `clickable` | `boolean`      |          | `true`  | `false` makes it non-interactive and takes it out of the tab order |
 
 Every other prop of `<div>` is passed on. Types: `ButtonGroupProps`, `ButtonGroupItemProps`.
 
@@ -17,7 +18,7 @@ Every other prop of `<div>` is passed on. Types: `ButtonGroupProps`, `ButtonGrou
 
 ### ButtonGroup.Item
 
-A [Button](./button.md) with `data-item`, and every prop of a `Button`.
+A [Button](./button.md) with `data-button-group-item`, and every prop of a `Button`.
 
 | Prop      | Type      | Required | Default |                     |
 | --------- | --------- | -------- | ------- | ------------------- |
@@ -25,7 +26,7 @@ A [Button](./button.md) with `data-item`, and every prop of a `Button`.
 
 ## Behavior
 
-- The root is a `<div>` with `role="group"` and `data-rib="button-group"`: give it an `aria-label`. Import `rib-ui/button-group.css` and `rib-ui/button.css`.
+- The root is a `<div>` with `role="group"` and `data-button-group`: give it an `aria-label`. Import `rib-ui/button-group.css` and `rib-ui/button.css`.
 - An item renders `aria-pressed` only when `pressed` is given: style the current one through `[aria-pressed="true"]`.
 - An item's content is `Button.Icon` and `Button.Label`.
 - Every item is in the tab order, as the browser does with buttons.

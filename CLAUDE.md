@@ -12,24 +12,21 @@ Read the component's doc before changing it. When a prop, a part, an attribute o
 ## Structure
 
 ```
+index.ts                    the only barrel
 src/
-  index.ts                      the only barrel
-  base/
-    base.ts                     baseProps: what clickable does
-    base.helper.ts              the event guards, disabledProps, waitForAnimations
-    base.constant.ts            the press keys
-    base.type.ts                RibProps: render and clickable
-  render/
-    render.helper.ts            renderElement, mergeProps, mergeRef
-    render.type.ts              RenderProps
-  chevron/chevron.tsx           the one icon the library ships
-  field/field.helper.ts         what Input and TextArea share
-  <name>/
-    <name>.tsx                  the component and its parts
-    <name>.type.ts              its prop types
-    <name>.css                  its behaviour rules, exported as "rib-ui/<name>.css"
-    <name>.helper.ts            pure functions, when it has any
-    <name>.hook.ts              hooks, when it has any
+  base.ts                   baseProps: what clickable does
+  base.helper.ts            the event guards, disabledProps, waitForExit
+  base.constant.ts          the press keys
+  base.type.ts              RibProps: render and clickable
+  render.helper.ts          renderElement, mergeProps, mergeRef
+  render.type.ts            RenderProps
+  chevron.tsx               the one icon the library ships
+  field.helper.ts           what Input and TextArea share
+  <name>.tsx                the component and its parts
+  <name>.type.ts            its prop types
+  <name>.css                its behaviour rules, exported as "rib-ui/<name>.css"
+  <name>.helper.ts          pure functions, when it has any
+  <name>.hook.ts            hooks, when it has any
 docs/<name>.md
 ```
 
@@ -37,21 +34,25 @@ docs/<name>.md
 
 | What           | Convention                           | Example                     |
 | -------------- | ------------------------------------ | --------------------------- |
-| folder, file   | kebab-case, singular                 | `button-group/`             |
+| file           | kebab-case, then the role            | `button-group.type.ts`      |
 | component      | PascalCase                           | `ButtonGroup`               |
 | part           | `Component.Part`                     | `Button.Label`              |
 | props type     | `<Component>Props`, in `.type.ts`    | `ButtonProps`               |
 | part props     | `<Component><Part>Props`             | `ButtonLabelProps`          |
-| root attribute | `data-rib="<name>"`                  | `data-rib="button-group"`   |
-| part attribute | `data-<part>`                        | `data-label`, `data-control` |
+| root attribute | `data-<name>`                        | `data-button-group`         |
+| part attribute | `data-<name>-<part>`                 | `data-button-label`         |
+| state, variant | `data-<name>-<thing>`                | `data-layer-open`, `data-popover-placement="top"` |
+| exit marker    | `data-<name>-exit`                   | `data-layer-exit`           |
 | output         | `--rib-<component>-<thing>`          | `--rib-slider-value`        |
 
 ## The contract
 
 - `render` replaces the default element. `renderElement` clones it and merges props: handlers are chained, `className` joined, `style` merged, refs combined. The element's own props win.
-- `clickable={false}` is `baseProps`: `data-clickable="false"`, `tabindex="-1"`, and click, pointer, mouse down and the press keys stopped in the capture phase. No ARIA, no style: it is "not interactive", not "disabled".
+- `clickable={false}` is `baseProps`: `data-clickable="false"`, `tabindex="-1"`, and click, pointer, mouse down and the press keys stopped in the capture phase. No ARIA, no style: it is "not interactive", not "disabled". It is a foundation of the library: every component and every part takes it and behaves the same, and each CSS file gives `pointer-events: none` to its root and its parts when they carry `data-clickable="false"`, so nothing reaches the element and its look never changes. It acts on the element it is written on, not on a subtree: in a field it goes on the control, and a container that carries it stops only the pointer for what is inside. It is not `inert`, which the consumer writes when it wants it.
 - `disabled` is native. The library emulates it only where the element has none: `disabledProps` is `aria-disabled="true"`, `tabindex="-1"` and the same guards. A link rendered as a disabled button also loses its `href`.
-- The library never holds state. State is the browser's, through the native element (`<details open>`, `<input checked>`), or the consumer's, through the native prop and event (`open` and `onToggle`, `checked` and `onChange`). Popover and Layer take `open` and `onClose` from the consumer and never open themselves; the only internal state is "keep the children mounted until the close animation ends".
+- The library never holds state. State is the browser's, through the native element (`<details open>`, `<input checked>`), or the consumer's, through the native prop and event (`open` and `onToggle`, `checked` and `onChange`). Popover and Layer take `open` and `onClose` from the consumer and never open themselves; the only internal state is "keep the children mounted until the close animation ends" and, in Layer, "the dialog is on screen", which adds `data-layer-open` one step after `showModal()` so the way in is a plain transition.
+- No attribute carries the name of the library: a design system sits on top, and its users should not read another library in their markup. Every attribute carries the name of its component, `data-<name>` on the root and `data-<name>-<thing>` on everything else, so a part of a component nested in another is never taken for the outer one's. The one exception is `data-clickable`, which every component shares.
+- Closing a Layer or a Popover waits only for the elements marked `data-layer-exit` or `data-popover-exit`, and only for their own animations, not their children's. The library writes the marker on the root, so the root's animations are always waited for, and with none it closes at once. A consumer writes the same attribute on an element of its own to hold the close for it. An animation that never ends is not waited for. Whoever wants to hold the close for something else writes it on top.
 - JavaScript only where the platform has a gap: a `div` behaving as a button, `indeterminate`, the slider's value as a CSS output, Popover's dismiss, Layer's `showModal()`, focusing a field from its box. Everything else is HTML and CSS.
 - Parts are static members, never exported alone. Each part reads nothing: props flow from the consumer.
 - No icon library: `Chevron` is the one icon, the default of `Disclosure.Icon` and `Select.Icon`.
@@ -70,6 +71,7 @@ docs/<name>.md
 - Native `disabled` over "focusable while disabled": a tooltip on a disabled button is not worth losing the browser's handling of forms, radio groups and typing.
 - Popover and Layer follow margo-ui's model, not the `popover` attribute and `commandfor`: positioning by `placement` and `align` inside an anchor, dismiss from the library, children unmounted after the close animation. The native popover gives no way to keep the content unmounted while closed.
 - Tooltip is CSS only, shown on hover after 400ms and on focus at once, positioned absolutely: it doesn't flip or avoid the viewport edges.
+- A closed Layer stays in the DOM but is not drawn: its `display: grid` applies only on `[open]`, so the browser's `display: none` holds while it is closed, and it is out of the accessibility tree.
 - Never hide a closed `<dialog>` with `visibility: hidden`: `showModal()` then cannot move the focus inside (Chromium, Firefox).
 - Left out on purpose: anything that is only a look (Callout, Card, Chip, Table), and the widgets that would need a state engine (Menu, Listbox, Combobox). Tabs, Field and Label are on hold until a project needs them.
 
@@ -83,7 +85,7 @@ docs/<name>.md
 
 ## Adding a component
 
-1. `src/<name>/<name>.tsx`, `<name>.type.ts`, `<name>.css`, and the helpers and hooks it needs.
-2. Export it, and its types, from `src/index.ts`; add its CSS to `exports` in `package.json`.
+1. `src/<name>.tsx`, `<name>.type.ts`, `<name>.css`, and the helpers and hooks it needs.
+2. Export it, and its types, from `index.ts`; add its CSS to `exports` in `package.json`.
 3. `docs/<name>.md`, same layout as the others (see `docs/library-doc.md` in dev.robertoattanasio.com); link it in `README.md`.
 4. `npm run ts:check`.

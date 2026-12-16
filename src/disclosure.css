@@ -1,0 +1,56 @@
+@layer components.rib {
+  :where([data-disclosure] > summary) {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    list-style: none;
+    cursor: pointer;
+    -webkit-user-select: none;
+    user-select: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :where([data-disclosure] > summary)::-webkit-details-marker {
+    display: none;
+  }
+
+  :where([data-disclosure] > summary [data-disclosure-icon]) {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  :where([data-disclosure] > summary [data-disclosure-label]) {
+    min-width: 0;
+    text-box: trim-both cap alphabetic;
+  }
+
+  :where([data-disclosure])::details-content {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition-property: grid-template-rows, content-visibility;
+    transition-duration: 0s;
+    transition-behavior: allow-discrete;
+  }
+
+  :where([data-disclosure][open])::details-content {
+    grid-template-rows: 1fr;
+  }
+
+  :where([data-disclosure] > [data-disclosure-content]) {
+    min-block-size: 0;
+    overflow: clip;
+  }
+
+  :where(
+      :is(
+          [data-disclosure],
+          [data-disclosure-trigger],
+          [data-disclosure-icon],
+          [data-disclosure-label],
+          [data-disclosure-content]
+        )[data-clickable="false"]
+    ) {
+    pointer-events: none;
+  }
+}

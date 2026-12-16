@@ -1,0 +1,43 @@
+@layer components.rib {
+  :where([data-select]) {
+    display: inline-grid;
+    grid-template-areas: "field";
+    align-items: center;
+  }
+
+  :where([data-select] [data-select-control]) {
+    grid-area: field;
+    min-width: 0;
+    margin: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    outline-style: none;
+  }
+
+  :where([data-select]:has([data-select-icon]) [data-select-control]) {
+    appearance: none;
+  }
+
+  :where([data-select] [data-select-icon]) {
+    grid-area: field;
+    display: inline-flex;
+    justify-self: end;
+    pointer-events: none;
+  }
+
+  :where([data-select] [data-select-icon]:first-child) {
+    justify-self: start;
+  }
+
+  :where([data-select]:has([data-select-control]:disabled)),
+  :where([data-select]:has([data-select-control][data-clickable="false"])) {
+    pointer-events: none;
+  }
+
+  :where(:is([data-select], [data-select-control], [data-select-icon])[data-clickable="false"]) {
+    pointer-events: none;
+  }
+}

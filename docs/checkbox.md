@@ -8,9 +8,10 @@ Checkbox.Control(props: CheckboxControlProps): ReactElement
 Checkbox.Indicator(props: CheckboxIndicatorProps): ReactElement
 ```
 
-| Prop     | Type           | Required | Default |                                                 |
-| -------- | -------------- | -------- | ------- | ----------------------------------------------- |
-| `render` | `ReactElement` |          |         | the element to render in place of the `<label>` |
+| Prop        | Type           | Required | Default |                                                                    |
+| ----------- | -------------- | -------- | ------- | ------------------------------------------------------------------ |
+| `render`    | `ReactElement` |          |         | the element to render in place of the `<label>`                    |
+| `clickable` | `boolean`      |          | `true`  | `false` makes it non-interactive and takes it out of the tab order |
 
 Every other prop of `<label>` is passed on. Types: `CheckboxProps`, `CheckboxControlProps`, `CheckboxIndicatorProps`.
 
@@ -18,7 +19,7 @@ Every other prop of `<label>` is passed on. Types: `CheckboxProps`, `CheckboxCon
 
 ### Checkbox.Control
 
-The native `<input type="checkbox">`, with `data-control`. `checked`, `defaultChecked`, `onChange`, `name` and `disabled` are the native ones.
+The native `<input type="checkbox">`, with `data-checkbox-control`. `checked`, `defaultChecked`, `onChange`, `name` and `disabled` are the native ones.
 
 | Prop            | Type           | Required | Default |                                                                    |
 | --------------- | -------------- | -------- | ------- | ------------------------------------------------------------------ |
@@ -28,18 +29,19 @@ The native `<input type="checkbox">`, with `data-control`. `checked`, `defaultCh
 
 ### Checkbox.Indicator
 
-A `<span>` with `aria-hidden` and `data-indicator`: the box you draw. Its children, such as a check mark, show only when the control is checked or indeterminate.
+A `<span>` with `aria-hidden` and `data-checkbox-indicator`: the box you draw. Its children, such as a check mark, show only when the control is checked or indeterminate.
 
-| Prop     | Type           | Required | Default |                                                |
-| -------- | -------------- | -------- | ------- | ---------------------------------------------- |
-| `render` | `ReactElement` |          |         | the element to render in place of the `<span>` |
+| Prop        | Type           | Required | Default |                                                                    |
+| ----------- | -------------- | -------- | ------- | ------------------------------------------------------------------ |
+| `render`    | `ReactElement` |          |         | the element to render in place of the `<span>`                     |
+| `clickable` | `boolean`      |          | `true`  | `false` makes it non-interactive and takes it out of the tab order |
 
 ## Behavior
 
-- The root carries `data-rib="checkbox"`. Import `rib-ui/checkbox.css`.
-- Inside the root the control is visually hidden but still focusable: style the indicator through `:has()` on the root, such as `:has([data-control]:checked)` and `:has([data-control]:focus-visible)`.
+- The root carries `data-checkbox`. Import `rib-ui/checkbox.css`.
+- Inside the root the control is visually hidden but still focusable: style the indicator through `:has()` on the root, such as `:has([data-checkbox-control]:checked)` and `:has([data-checkbox-control]:focus-visible)`.
 - `Checkbox.Control` used alone is a plain visible input, for a design system that draws the mark on the input itself.
-- `indeterminate` has no HTML attribute: the control sets the `indeterminate` property of the element through a ref.
+- `indeterminate` has no HTML attribute: the control sets the `indeterminate` property of the element through a ref. A `ref` you pass is merged with it, not replaced.
 - The CSS makes the root an `inline-flex` row with a `0.5em` gap and no text selection. A disabled or non-clickable control gives the root `pointer-events: none`.
 
 ## Example

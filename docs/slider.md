@@ -17,8 +17,8 @@ Slider(props: SliderProps): ReactElement
 
 ## Behavior
 
-- An `<input type="range">` with `data-rib="slider"`. Import `rib-ui/slider.css`.
-- `--rib-slider-value` is the value as a percentage of the range, clamped between `0%` and `100%`. It is written as inline style at render, from `value` or `defaultValue`, so it is right before hydration, and again on every `input` event. With neither, it starts at the middle, as the native range does.
+- An `<input type="range">` with `data-slider`. Import `rib-ui/slider.css`.
+- `--rib-slider-value` is the value as a percentage of the range, clamped between `0%` and `100%`. A `max` not above `min`, or a `NaN` value, gives `0%`. It is written as inline style at render, from `value` or `defaultValue`, so it is right before hydration, and again on every `input` event. With neither, it starts at the middle, as the native range does.
 - CSS can't read `value`: this property is what draws a filled track, such as `background: linear-gradient(to right, fill var(--rib-slider-value), track 0)`.
 - Your `onInput` runs after the library's, and a `style` you pass is merged with the property.
 - The CSS sets a pointer cursor, no text selection and `touch-action: pan-y`. A disabled or non-clickable slider gets `pointer-events: none`.

@@ -8,9 +8,10 @@ Input.Control(props: InputControlProps): ReactElement
 Input.Icon(props: InputIconProps): ReactElement
 ```
 
-| Prop     | Type           | Required | Default |                                               |
-| -------- | -------------- | -------- | ------- | --------------------------------------------- |
-| `render` | `ReactElement` |          |         | the element to render in place of the `<div>` |
+| Prop        | Type           | Required | Default |                                                                    |
+| ----------- | -------------- | -------- | ------- | ------------------------------------------------------------------ |
+| `render`    | `ReactElement` |          |         | the element to render in place of the `<div>`                      |
+| `clickable` | `boolean`      |          | `true`  | `false` makes it non-interactive and takes it out of the tab order |
 
 Every other prop of `<div>` is passed on. Types: `InputProps`, `InputControlProps`, `InputIconProps`.
 
@@ -18,7 +19,7 @@ Every other prop of `<div>` is passed on. Types: `InputProps`, `InputControlProp
 
 ### Input.Control
 
-The native `<input>`, with `data-control`. `type`, `value`, `onChange`, `placeholder`, `disabled` and the rest are the native ones.
+The native `<input>`, with `data-input-control`. `type`, `value`, `onChange`, `placeholder`, `disabled` and the rest are the native ones.
 
 | Prop        | Type           | Required | Default |                                                                    |
 | ----------- | -------------- | -------- | ------- | ------------------------------------------------------------------ |
@@ -27,19 +28,20 @@ The native `<input>`, with `data-control`. `type`, `value`, `onChange`, `placeho
 
 ### Input.Icon
 
-A `<span>` with `aria-hidden` and `data-icon`.
+A `<span>` with `aria-hidden` and `data-input-icon`.
 
-| Prop     | Type           | Required | Default |                                                |
-| -------- | -------------- | -------- | ------- | ---------------------------------------------- |
-| `render` | `ReactElement` |          |         | the element to render in place of the `<span>` |
+| Prop        | Type           | Required | Default |                                                                    |
+| ----------- | -------------- | -------- | ------- | ------------------------------------------------------------------ |
+| `render`    | `ReactElement` |          |         | the element to render in place of the `<span>`                     |
+| `clickable` | `boolean`      |          | `true`  | `false` makes it non-interactive and takes it out of the tab order |
 
 ## Behavior
 
-- The root carries `data-rib="input"`. Import `rib-ui/input.css`.
-- The box is the field: give it the border, the padding and the focus ring, through `:has([data-control]:focus-visible)`. Inside it the control is bare: no margin, border, padding, background or outline, and it inherits the colour and the font.
+- The root carries `data-input`. Import `rib-ui/input.css`.
+- The box is the field: give it the border, the padding and the focus ring, through `:has([data-input-control]:focus-visible)`. Inside it the control is bare: no margin, border, padding, background or outline, and it inherits the colour and the font.
 - The box is an `inline-flex` row with a `0.5em` gap and a text cursor. Icons sit in the JSX order, before or after the control. Anything else, such as a clear button, goes in the box as a child.
 - A click on the box focuses the control, unless the click lands on the control, a button, a link or a label, or the control is disabled. Passing your own `onClick` to the box replaces this.
-- A disabled or non-clickable control gives the box `pointer-events: none` and the default cursor: style a disabled field through `:has([data-control]:disabled)`.
+- A disabled or non-clickable control gives the box `pointer-events: none` and the default cursor: style a disabled field through `:has([data-input-control]:disabled)`.
 
 ## Example
 

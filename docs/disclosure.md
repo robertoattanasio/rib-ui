@@ -21,7 +21,7 @@ Disclosure.Content(props: DisclosureContentProps): ReactElement
 
 ### Disclosure.Trigger
 
-The `<summary>`, with `data-trigger`.
+The `<summary>`, with `data-disclosure-trigger`.
 
 | Prop        | Type           | Required | Default |                                                                    |
 | ----------- | -------------- | -------- | ------- | ------------------------------------------------------------------ |
@@ -30,38 +30,41 @@ The `<summary>`, with `data-trigger`.
 
 ### Disclosure.Icon
 
-A `<span>` with `aria-hidden` and `data-icon`.
+A `<span>` with `aria-hidden` and `data-disclosure-icon`.
 
-| Prop       | Type           | Required | Default       |                                                |
-| ---------- | -------------- | -------- | ------------- | ---------------------------------------------- |
-| `render`   | `ReactElement` |          |               | the element to render in place of the `<span>` |
-| `children` | `ReactNode`    |          | `<Chevron />` | the icon                                       |
+| Prop        | Type           | Required | Default       |                                                                    |
+| ----------- | -------------- | -------- | ------------- | ------------------------------------------------------------------ |
+| `render`    | `ReactElement` |          |               | the element to render in place of the `<span>`                     |
+| `clickable` | `boolean`      |          | `true`        | `false` makes it non-interactive and takes it out of the tab order |
+| `children`  | `ReactNode`    |          | `<Chevron />` | the icon                                                           |
 
 ### Disclosure.Label
 
-A `<span>` with `data-label`, for the text of the trigger.
+A `<span>` with `data-disclosure-label`, for the text of the trigger.
 
-| Prop     | Type           | Required | Default |                                                |
-| -------- | -------------- | -------- | ------- | ---------------------------------------------- |
-| `render` | `ReactElement` |          |         | the element to render in place of the `<span>` |
+| Prop        | Type           | Required | Default |                                                                    |
+| ----------- | -------------- | -------- | ------- | ------------------------------------------------------------------ |
+| `render`    | `ReactElement` |          |         | the element to render in place of the `<span>`                     |
+| `clickable` | `boolean`      |          | `true`  | `false` makes it non-interactive and takes it out of the tab order |
 
 ### Disclosure.Content
 
-A `<div>` with `data-content`, for what opens.
+A `<div>` with `data-disclosure-content`, for what opens.
 
-| Prop     | Type           | Required | Default |                                               |
-| -------- | -------------- | -------- | ------- | --------------------------------------------- |
-| `render` | `ReactElement` |          |         | the element to render in place of the `<div>` |
+| Prop        | Type           | Required | Default |                                                                    |
+| ----------- | -------------- | -------- | ------- | ------------------------------------------------------------------ |
+| `render`    | `ReactElement` |          |         | the element to render in place of the `<div>`                      |
+| `clickable` | `boolean`      |          | `true`  | `false` makes it non-interactive and takes it out of the tab order |
 
 ## Behavior
 
-- The root carries `data-rib="disclosure"`. Import `rib-ui/disclosure.css`. The open state is the browser's: style it on `[open]`.
+- The root carries `data-disclosure`. Import `rib-ui/disclosure.css`. The open state is the browser's: style it on `[open]`.
 - The trigger is a flex row with a `0.5em` gap, without the native marker and with no text selection. Icon and label sit in the JSX order.
 - `Disclosure.Icon` shows the library's [Chevron](./chevron.md) unless given children.
 - `Disclosure.Label` is trimmed to the cap height like `Button.Label`, with the same rule: no clip on the label, put an ellipsis on a wrapper.
 - `Disclosure.Content` must be a direct child of the root. It is the item of a grid on `::details-content` that goes from `0fr` to `1fr` rows, and it clips what overflows: give it no padding, put the padding on a child.
 - The open and close transition is wired on `::details-content` with `allow-discrete` and a duration of `0s`: set `transition-duration` on `::details-content` to animate it. Where `::details-content` isn't supported, it opens and closes at once.
-- `clickable={false}` on the root adds `data-clickable="false"`, turns off the pointer events of the trigger and blocks clicks, pointer down, mouse down, Enter and Space everywhere inside, the content included. The trigger stays in the tab order: to take it out, set `clickable={false}` on `Disclosure.Trigger`.
+- `clickable={false}` on the root adds `data-clickable="false"`, turns off the pointer events of the whole element and blocks clicks, pointer down, mouse down, Enter and Space everywhere inside, the content included. The trigger stays in the tab order: to take it out, set `clickable={false}` on `Disclosure.Trigger`.
 
 ## Example
 

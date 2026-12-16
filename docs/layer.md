@@ -17,14 +17,17 @@ Every other prop of `<dialog>` is passed on, except the native `open` and `onClo
 
 ## Behavior
 
-- The root carries `data-rib="layer"`. Import `rib-ui/layer.css`.
+- The root carries `data-layer` and `data-layer-exit`. Import `rib-ui/layer.css`.
 - `open` opens it with `showModal()`: the page behind is inert and the focus moves inside. `open` and `onClose` are yours: the layer never closes itself.
 - While `dismissible`, Escape and a click on the layer outside its children call `onClose`. Not `dismissible`, Escape does nothing.
-- Open, it carries `data-open`: style the open state, `::backdrop` included, on `[data-open]`, not on `[open]`.
-- Closing removes `data-open` first, waits for every animation inside the layer to finish, then calls `close()` and unmounts the children. The dialog stays modal and in the top layer while it animates out, so nothing jumps and `::backdrop` fades out in every browser.
-- The transitions of the dialog (`opacity`, `translate`, `scale`) and of `::backdrop` (`opacity`) are wired with duration `0s`: set the duration, `@starting-style` and the closed look yourself.
-- The CSS makes it fixed over the full viewport (`100dvw` by `100dvh`, `z-index: 100`), a grid that centres its children, with no margin, padding, border, background or outline. The look of the backdrop and of the children is yours.
-- That `display: grid` replaces the browser's `display: none` on a closed dialog: closed, the element stays on the page, empty and with no pointer events. Give it its closed look on `:not([data-open])`, such as `opacity: 0`. Never hide it with `visibility: hidden`: `showModal()` then can't move the focus inside.
+- Open, it carries `data-layer-open`: style the open state, `::backdrop` included, on `[data-layer-open]`, not on `[open]`. Without it, on the way in and on the way out, the layer takes no pointer events.
+- Closing removes `data-layer-open` first, waits for the way out, then calls `close()` and unmounts the children. The dialog stays modal and in the top layer meanwhile.
+- The way out is the animations and transitions of the elements that carry `data-layer-exit`. The layer carries it itself, so its own and those of its `::backdrop` are always waited for; with none, it closes at once. What animates inside is not waited for: to hold the close for an element of yours, write `data-layer-exit` on it. Only the marked element's own animations count, not those of its children, and one that never ends is not waited for.
+- `ref`, `onClick` and `onCancel` are yours too: they are added to the layer's own, which run first.
+- The transitions of the dialog (`opacity`, `translate`, `scale`) and of `::backdrop` (`opacity`) are wired with duration `0s`: set the duration and the closed look yourself.
+- The CSS makes it fixed over the full viewport (`100dvw` by `100dvh`, `z-index: 100`), a grid that centres its children and clips what overflows (`overflow: clip`), with no margin, padding, border, background or outline. The look of the backdrop and of the children is yours.
+- Closed, the dialog stays in the DOM, empty, and the browser doesn't draw it: `display: none`, out of the accessibility tree. The `display: grid` applies only while it is `[open]`, the way out included. A style you give the layer never shows while it is closed.
+- Opening goes in two steps: `showModal()` puts the dialog on screen with its closed look, then the layer adds `data-layer-open`. So the way in is a plain transition from the look on `:not([data-layer-open])` to the look on `[data-layer-open]`, for the dialog, its `::backdrop` and its children: no `@starting-style` is needed. Never hide the layer with `visibility: hidden`: `showModal()` then can't move the focus inside.
 - Where `<dialog>` and `showModal()` aren't supported, the children mount and unmount with `open`, with no modal behaviour.
 
 ## Example

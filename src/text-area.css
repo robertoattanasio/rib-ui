@@ -1,0 +1,30 @@
+@layer components.rib {
+  :where([data-text-area]) {
+    display: inline-flex;
+    align-items: stretch;
+    cursor: text;
+  }
+
+  :where([data-text-area] [data-text-area-control]) {
+    min-width: 0;
+    flex: 1;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    outline-style: none;
+    field-sizing: content;
+  }
+
+  :where([data-text-area]:has([data-text-area-control]:disabled)),
+  :where([data-text-area]:has([data-text-area-control][data-clickable="false"])) {
+    cursor: default;
+    pointer-events: none;
+  }
+
+  :where(:is([data-text-area], [data-text-area-control])[data-clickable="false"]) {
+    pointer-events: none;
+  }
+}

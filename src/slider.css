@@ -1,0 +1,14 @@
+@layer components.rib {
+  :where([data-slider]) {
+    cursor: pointer;
+    -webkit-user-select: none;
+    user-select: none;
+    touch-action: pan-y;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :where([data-slider]:disabled),
+  :where([data-slider][data-clickable="false"]) {
+    pointer-events: none;
+  }
+}
