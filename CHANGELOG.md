@@ -1,5 +1,11 @@
 # rib-ui
 
+## 0.4.2
+
+### Patch Changes
+
+- 0c15e0e: Shared tooling: the scripts, the Prettier and ESLint configs and the release workflow now come from `@robertoattanasio/tools`.
+
 ## 0.4.1
 
 ### Patch Changes
