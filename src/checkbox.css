@@ -31,10 +31,10 @@
   }
 
   :where(
-      [data-checkbox]:not(:has([data-checkbox-control]:checked, [data-checkbox-control]:indeterminate))
-        [data-checkbox-indicator]
-        > *
-    ) {
+    [data-checkbox]:not(:has([data-checkbox-control]:checked, [data-checkbox-control]:indeterminate))
+      [data-checkbox-indicator]
+      > *
+  ) {
     visibility: hidden;
   }
 

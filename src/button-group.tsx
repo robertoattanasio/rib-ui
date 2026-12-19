@@ -1,10 +1,9 @@
 "use client";
 
 import { baseProps } from "./base.js";
+import type { ButtonGroupItemProps, ButtonGroupProps } from "./button-group.type.js";
 import { Button } from "./button.js";
 import { renderElement } from "./render.helper.js";
-
-import type { ButtonGroupItemProps, ButtonGroupProps } from "./button-group.type.js";
 
 export const ButtonGroup = ({ render, clickable, ...rest }: ButtonGroupProps) =>
   renderElement({

@@ -1,6 +1,6 @@
 import { cloneElement } from "react";
-
 import type { CSSProperties, ReactElement, Ref } from "react";
+
 import type { RenderProps } from "./render.type.js";
 
 export const renderElement = ({

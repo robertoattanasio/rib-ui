@@ -43,14 +43,14 @@
   }
 
   :where(
-      :is(
-          [data-disclosure],
-          [data-disclosure-trigger],
-          [data-disclosure-icon],
-          [data-disclosure-label],
-          [data-disclosure-content]
-        )[data-clickable="false"]
-    ) {
+    :is(
+      [data-disclosure],
+      [data-disclosure-trigger],
+      [data-disclosure-icon],
+      [data-disclosure-label],
+      [data-disclosure-content]
+    )[data-clickable="false"]
+  ) {
     pointer-events: none;
   }
 }

@@ -1,6 +1,6 @@
-import { PRESS_KEY } from "./base.constant.js";
-
 import type { KeyboardEvent, SyntheticEvent } from "react";
+
+import { PRESS_KEY } from "./base.constant.js";
 
 export const stopEvent = (event: SyntheticEvent) => {
   event.preventDefault();

@@ -25,9 +25,8 @@ A clone of `render`, or of `fallback`, with the props merged by [mergeProps](./m
 ## Example
 
 ```tsx
-import { renderElement } from "rib-ui";
-
 import type { ComponentProps, ReactElement } from "react";
+import { renderElement } from "rib-ui";
 
 export const Badge = ({ render, ...rest }: ComponentProps<"span"> & { render?: ReactElement }) => {
   return renderElement({ render, fallback: <span />, props: { "data-badge": "", ...rest } });

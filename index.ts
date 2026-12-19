@@ -27,12 +27,7 @@ export type {
   DisclosureLabelProps,
   DisclosureContentProps,
 } from "./src/disclosure.type.js";
-export type {
-  PopoverProps,
-  PopoverAnchorProps,
-  PopoverTriggerProps,
-  PopoverContentProps,
-} from "./src/popover.type.js";
+export type { PopoverProps, PopoverAnchorProps, PopoverTriggerProps, PopoverContentProps } from "./src/popover.type.js";
 export type { ProgressProps, ProgressIndicatorProps } from "./src/progress.type.js";
 export type { RadioProps, RadioControlProps, RadioIndicatorProps } from "./src/radio.type.js";
 export type { RenderProps } from "./src/render.type.js";

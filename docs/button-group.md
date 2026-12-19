@@ -36,8 +36,8 @@ A [Button](./button.md) with `data-button-group-item`, and every prop of a `Butt
 
 ```tsx
 import { Button, ButtonGroup } from "rib-ui";
-import "rib-ui/button.css";
 import "rib-ui/button-group.css";
+import "rib-ui/button.css";
 
 <ButtonGroup aria-label="View">
   <ButtonGroup.Item pressed={view === "list"} onClick={() => setView("list")}>

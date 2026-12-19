@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from "react";
+import type { ReactNode } from "react";
 
 import { waitForExit } from "./base.helper.js";
 import { isLayerSupported, showLayer } from "./layer.helper.js";
-
-import type { ReactNode } from "react";
 
 export const useLayerPresence = ({ open, children }: { open: boolean; children: ReactNode }) => {
   const ref = useRef<HTMLDialogElement>(null);

@@ -2,9 +2,8 @@
 
 import { baseProps } from "./base.js";
 import { focusFieldControl } from "./field.helper.js";
-import { renderElement } from "./render.helper.js";
-
 import type { InputControlProps, InputIconProps, InputProps } from "./input.type.js";
+import { renderElement } from "./render.helper.js";
 
 export const Input = ({ render, clickable, ...rest }: InputProps) =>
   renderElement({

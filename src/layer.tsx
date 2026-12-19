@@ -1,10 +1,10 @@
 "use client";
 
-import { mergeRef, renderElement } from "./render.helper.js";
-import { useLayerEscapeGuard, useLayerPresence } from "./layer.hook.js";
-
 import type { MouseEvent, Ref, SyntheticEvent } from "react";
+
+import { useLayerEscapeGuard, useLayerPresence } from "./layer.hook.js";
 import type { LayerProps } from "./layer.type.js";
+import { mergeRef, renderElement } from "./render.helper.js";
 
 export const Layer = ({
   render,

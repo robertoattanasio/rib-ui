@@ -1,9 +1,8 @@
 import { cloneElement } from "react";
+import type { KeyboardEvent, ReactElement } from "react";
 
 import { PRESS_KEY } from "./base.constant.js";
 import { disabledProps } from "./base.helper.js";
-
-import type { KeyboardEvent, ReactElement } from "react";
 
 export const buttonKindOf = (render?: ReactElement) => {
   if (!render || render.type === "button") return "button";

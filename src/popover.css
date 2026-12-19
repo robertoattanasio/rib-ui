@@ -36,46 +36,46 @@
   }
 
   :where(
-      [data-popover]:is([data-popover-placement="top"], [data-popover-placement="bottom"])[data-popover-align="start"]
-    ) {
+    [data-popover]:is([data-popover-placement="top"], [data-popover-placement="bottom"])[data-popover-align="start"]
+  ) {
     inset-inline-start: 0;
   }
 
   :where(
-      [data-popover]:is([data-popover-placement="top"], [data-popover-placement="bottom"])[data-popover-align="center"]
-    ) {
+    [data-popover]:is([data-popover-placement="top"], [data-popover-placement="bottom"])[data-popover-align="center"]
+  ) {
     inset-inline-start: 50%;
     translate: -50% 0;
   }
 
   :where(
-      [data-popover]:is([data-popover-placement="top"], [data-popover-placement="bottom"])[data-popover-align="end"]
-    ) {
+    [data-popover]:is([data-popover-placement="top"], [data-popover-placement="bottom"])[data-popover-align="end"]
+  ) {
     inset-inline-end: 0;
   }
 
   :where(
-      [data-popover]:is([data-popover-placement="left"], [data-popover-placement="right"])[data-popover-align="start"]
-    ) {
+    [data-popover]:is([data-popover-placement="left"], [data-popover-placement="right"])[data-popover-align="start"]
+  ) {
     inset-block-start: 0;
   }
 
   :where(
-      [data-popover]:is([data-popover-placement="left"], [data-popover-placement="right"])[data-popover-align="center"]
-    ) {
+    [data-popover]:is([data-popover-placement="left"], [data-popover-placement="right"])[data-popover-align="center"]
+  ) {
     inset-block-start: 50%;
     translate: 0 -50%;
   }
 
   :where(
-      [data-popover]:is([data-popover-placement="left"], [data-popover-placement="right"])[data-popover-align="end"]
-    ) {
+    [data-popover]:is([data-popover-placement="left"], [data-popover-placement="right"])[data-popover-align="end"]
+  ) {
     inset-block-end: 0;
   }
 
   :where(
-      :is([data-popover], [data-popover-anchor], [data-popover-trigger], [data-popover-content])[data-clickable="false"]
-    ) {
+    :is([data-popover], [data-popover-anchor], [data-popover-trigger], [data-popover-content])[data-clickable="false"]
+  ) {
     pointer-events: none;
   }
 }

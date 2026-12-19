@@ -67,10 +67,6 @@ Import the CSS of every component you use: `rib-ui/<name>.css`. `ButtonGroup.Ite
 - [renderElement](./docs/render-element.md): renders a default element, or the one in `render`, with props merged into it
 - [mergeProps](./docs/merge-props.md): merges two sets of props the way `render` does
 
-## Scripts
-
-For the available project scripts and what they do, see [docs/scripts.md](./docs/scripts.md). Releases follow [docs/release.md](./docs/release.md).
-
 ## License
 
 [MIT](./LICENSE)

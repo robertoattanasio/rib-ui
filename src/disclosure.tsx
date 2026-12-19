@@ -2,8 +2,6 @@
 
 import { baseProps } from "./base.js";
 import { Chevron } from "./chevron.js";
-import { renderElement } from "./render.helper.js";
-
 import type {
   DisclosureContentProps,
   DisclosureIconProps,
@@ -11,6 +9,7 @@ import type {
   DisclosureProps,
   DisclosureTriggerProps,
 } from "./disclosure.type.js";
+import { renderElement } from "./render.helper.js";
 
 export const Disclosure = ({ render, clickable, ...rest }: DisclosureProps) =>
   renderElement({

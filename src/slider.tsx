@@ -1,11 +1,11 @@
 "use client";
 
+import type { CSSProperties } from "react";
+
 import { baseProps } from "./base.js";
 import { mergeProps, renderElement } from "./render.helper.js";
-import { sliderCurrentValue, sliderPercent, writeSliderPercent } from "./slider.helper.js";
-
-import type { CSSProperties } from "react";
 import type { RenderProps } from "./render.type.js";
+import { sliderCurrentValue, sliderPercent, writeSliderPercent } from "./slider.helper.js";
 import type { SliderProps } from "./slider.type.js";
 
 export const Slider = ({ render, clickable, min = 0, max = 100, ...rest }: SliderProps) => {

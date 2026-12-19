@@ -1,11 +1,11 @@
 "use client";
 
-import { baseProps } from "./base.js";
-import { mergeRef, renderElement } from "./render.helper.js";
-import { indeterminateRef } from "./checkbox.helper.js";
-
 import type { Ref } from "react";
+
+import { baseProps } from "./base.js";
+import { indeterminateRef } from "./checkbox.helper.js";
 import type { CheckboxControlProps, CheckboxIndicatorProps, CheckboxProps } from "./checkbox.type.js";
+import { mergeRef, renderElement } from "./render.helper.js";
 
 export const Checkbox = ({ render, clickable, ...rest }: CheckboxProps) =>
   renderElement({ render, fallback: <label />, props: { "data-checkbox": "", ...baseProps({ clickable }), ...rest } });

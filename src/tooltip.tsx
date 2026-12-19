@@ -2,7 +2,6 @@
 
 import { baseProps } from "./base.js";
 import { renderElement } from "./render.helper.js";
-
 import type { TooltipContentProps, TooltipProps } from "./tooltip.type.js";
 
 export const Tooltip = ({ render, clickable, ...rest }: TooltipProps) =>

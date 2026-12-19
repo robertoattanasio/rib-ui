@@ -3,7 +3,6 @@
 import { baseProps } from "./base.js";
 import { Chevron } from "./chevron.js";
 import { renderElement } from "./render.helper.js";
-
 import type { SelectControlProps, SelectIconProps, SelectProps } from "./select.type.js";
 
 export const Select = ({ render, clickable, ...rest }: SelectProps) =>

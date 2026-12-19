@@ -1,9 +1,8 @@
 "use client";
 
 import { baseProps } from "./base.js";
-import { renderElement } from "./render.helper.js";
-
 import type { RadioControlProps, RadioIndicatorProps, RadioProps } from "./radio.type.js";
+import { renderElement } from "./render.helper.js";
 
 export const Radio = ({ render, clickable, ...rest }: RadioProps) =>
   renderElement({ render, fallback: <label />, props: { "data-radio": "", ...baseProps({ clickable }), ...rest } });

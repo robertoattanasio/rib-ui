@@ -1,12 +1,12 @@
 "use client";
 
-import { baseProps } from "./base.js";
-import { mergeProps, renderElement } from "./render.helper.js";
-import { progressPercent } from "./progress.helper.js";
-
 import type { CSSProperties } from "react";
-import type { RenderProps } from "./render.type.js";
+
+import { baseProps } from "./base.js";
+import { progressPercent } from "./progress.helper.js";
 import type { ProgressIndicatorProps, ProgressProps } from "./progress.type.js";
+import { mergeProps, renderElement } from "./render.helper.js";
+import type { RenderProps } from "./render.type.js";
 
 export const Progress = ({ render, clickable, value, max = 100, ...rest }: ProgressProps) => {
   const isIndeterminate = value === undefined;

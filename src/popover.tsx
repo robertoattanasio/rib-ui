@@ -1,12 +1,12 @@
 "use client";
 
+import type { Ref } from "react";
+
 import { baseProps } from "./base.js";
 import { Button } from "./button.js";
-import { mergeRef, renderElement } from "./render.helper.js";
 import { usePopoverDismiss, usePopoverPresence } from "./popover.hook.js";
-
-import type { Ref } from "react";
 import type { PopoverAnchorProps, PopoverContentProps, PopoverProps, PopoverTriggerProps } from "./popover.type.js";
+import { mergeRef, renderElement } from "./render.helper.js";
 
 export const Popover = ({
   render,

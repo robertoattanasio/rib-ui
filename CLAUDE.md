@@ -2,10 +2,14 @@
 
 Unstyled React building blocks on the native elements, for a design system to dress: `render`, compound parts, native state, and a CSS file of behaviour rules per component. Public package on npm.
 
+## Shared rules
+
+What every package shares is written once, in `node_modules/@robertoattanasio/tools/docs/`: [code.md](./node_modules/@robertoattanasio/tools/docs/code.md), [package.md](./node_modules/@robertoattanasio/tools/docs/package.md), [release.md](./node_modules/@robertoattanasio/tools/docs/release.md). Read them first. Below, only what is true in this package.
+
 ## Docs
 
 - [README.md](./README.md): what it is, install, the contract, the list of components, links to the docs.
-- [docs/](./docs/): one file per component, flat and in kebab-case (`docs/button-group.md`), plus [scripts.md](./docs/scripts.md) and [release.md](./docs/release.md).
+- [docs/](./docs/): one file per component, flat and in kebab-case (`docs/button-group.md`).
 
 Read the component's doc before changing it. When a prop, a part, an attribute or a CSS rule changes, update its doc in the same change.
 
@@ -32,18 +36,18 @@ docs/<name>.md
 
 ## Naming
 
-| What           | Convention                           | Example                     |
-| -------------- | ------------------------------------ | --------------------------- |
-| file           | kebab-case, then the role            | `button-group.type.ts`      |
-| component      | PascalCase                           | `ButtonGroup`               |
-| part           | `Component.Part`                     | `Button.Label`              |
-| props type     | `<Component>Props`, in `.type.ts`    | `ButtonProps`               |
-| part props     | `<Component><Part>Props`             | `ButtonLabelProps`          |
-| root attribute | `data-<name>`                        | `data-button-group`         |
-| part attribute | `data-<name>-<part>`                 | `data-button-label`         |
-| state, variant | `data-<name>-<thing>`                | `data-layer-open`, `data-popover-placement="top"` |
-| exit marker    | `data-<name>-exit`                   | `data-layer-exit`           |
-| output         | `--rib-<component>-<thing>`          | `--rib-slider-value`        |
+| What           | Convention                        | Example                                           |
+| -------------- | --------------------------------- | ------------------------------------------------- |
+| file           | kebab-case, then the role         | `button-group.type.ts`                            |
+| component      | PascalCase                        | `ButtonGroup`                                     |
+| part           | `Component.Part`                  | `Button.Label`                                    |
+| props type     | `<Component>Props`, in `.type.ts` | `ButtonProps`                                     |
+| part props     | `<Component><Part>Props`          | `ButtonLabelProps`                                |
+| root attribute | `data-<name>`                     | `data-button-group`                               |
+| part attribute | `data-<name>-<part>`              | `data-button-label`                               |
+| state, variant | `data-<name>-<thing>`             | `data-layer-open`, `data-popover-placement="top"` |
+| exit marker    | `data-<name>-exit`                | `data-layer-exit`                                 |
+| output         | `--rib-<component>-<thing>`       | `--rib-slider-value`                              |
 
 ## The contract
 
@@ -77,11 +81,9 @@ docs/<name>.md
 
 ## Conventions
 
-- Relative imports end in `.js`, types are imported with `import type`.
 - Every component file starts with `"use client"`: they attach handlers and refs. A server/client split, as margo-ui has, is open.
 - React is a peer dependency. No dependencies.
 - Props are typed in `<name>.type.ts` and exported from the barrel.
-- No comments in the code unless asked.
 
 ## Adding a component
 

@@ -3,7 +3,6 @@
 import { baseProps } from "./base.js";
 import { focusFieldControl } from "./field.helper.js";
 import { renderElement } from "./render.helper.js";
-
 import type { TextAreaControlProps, TextAreaProps } from "./text-area.type.js";
 
 export const TextArea = ({ render, clickable, ...rest }: TextAreaProps) =>

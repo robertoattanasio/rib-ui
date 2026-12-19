@@ -2,7 +2,6 @@
 
 import { baseProps } from "./base.js";
 import { renderElement } from "./render.helper.js";
-
 import type { ToggleControlProps, ToggleProps, ToggleThumbProps, ToggleTrackProps } from "./toggle.type.js";
 
 export const Toggle = ({ render, clickable, ...rest }: ToggleProps) =>
