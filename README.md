@@ -8,8 +8,6 @@ Package: [npmjs.com/package/rib-ui](https://www.npmjs.com/package/rib-ui)
 
 Documentation: [dev.robertoattanasio.com/en/rib-ui](https://dev.robertoattanasio.com/en/rib-ui)
 
-Built on it: [margo-ui](https://github.com/robertoattanasio/margo-ui), the first design system that dresses these parts.
-
 ## Installation
 
 ```sh
@@ -66,6 +64,10 @@ Import the CSS of every component you use: `rib-ui/<name>.css`. `ButtonGroup.Ite
 
 - [renderElement](./docs/render-element.md): renders a default element, or the one in `render`, with props merged into it
 - [mergeProps](./docs/merge-props.md): merges two sets of props the way `render` does
+
+## Contributing
+
+See the [contributing guide](https://github.com/robertoattanasio/.github/blob/master/CONTRIBUTING.md): how to report a bug, write an issue and submit a pull request.
 
 ## License
 
