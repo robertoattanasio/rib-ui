@@ -1,5 +1,13 @@
 @layer components.rib {
   :where([data-slider]) {
+    box-sizing: border-box;
+    width: 100%;
+    height: 1em;
+    margin: 0;
+    background: transparent;
+    color: inherit;
+    outline-style: none;
+    appearance: none;
     cursor: pointer;
     -webkit-user-select: none;
     user-select: none;
@@ -7,8 +15,61 @@
     -webkit-tap-highlight-color: transparent;
   }
 
+  :where([data-slider]:disabled) {
+    opacity: 0.5;
+  }
+
   :where([data-slider]:disabled),
   :where([data-slider][data-clickable="false"]) {
     pointer-events: none;
+  }
+
+  :where([data-slider])::-webkit-slider-runnable-track {
+    block-size: 0.25em;
+    background: linear-gradient(
+      to right,
+      currentColor var(--rib-slider-value),
+      color-mix(in srgb, currentColor 30%, transparent) var(--rib-slider-value)
+    );
+  }
+
+  :where([data-slider])::-moz-range-track {
+    block-size: 0.25em;
+    background: color-mix(in srgb, currentColor 30%, transparent);
+  }
+
+  :where([data-slider])::-moz-range-progress {
+    block-size: 0.25em;
+    background: currentColor;
+  }
+
+  :where([data-slider])::-webkit-slider-thumb {
+    box-sizing: border-box;
+    inline-size: 1em;
+    block-size: 1em;
+    margin-block-start: -0.375em;
+    border: 0;
+    border-radius: 50%;
+    background-color: currentColor;
+    appearance: none;
+  }
+
+  :where([data-slider])::-moz-range-thumb {
+    box-sizing: border-box;
+    inline-size: 1em;
+    block-size: 1em;
+    border: 0;
+    border-radius: 50%;
+    background-color: currentColor;
+  }
+
+  :where([data-slider]:focus-visible)::-webkit-slider-thumb {
+    outline: 1px solid currentColor;
+    outline-offset: 1px;
+  }
+
+  :where([data-slider]:focus-visible)::-moz-range-thumb {
+    outline: 1px solid currentColor;
+    outline-offset: 1px;
   }
 }

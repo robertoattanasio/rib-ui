@@ -1,0 +1,24 @@
+export type StyleClasses = {
+  button: string;
+  buttonGroup: string;
+  checkbox: string;
+  checkboxIndicator: string;
+  radio: string;
+  radioIndicator: string;
+  toggleTrack: string;
+  toggleThumb: string;
+  disclosure: string;
+  disclosureTrigger: string;
+  disclosureContent: string;
+  disclosureBody: string;
+  input: string;
+  textArea: string;
+  select: string;
+  slider: string;
+  progress: string;
+  progressIndicator: string;
+  popover: string;
+  popoverContent: string;
+  layer: string;
+  tooltipContent: string;
+};

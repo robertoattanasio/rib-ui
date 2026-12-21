@@ -9,7 +9,10 @@
     position: absolute;
     z-index: 20;
     width: max-content;
+    max-width: calc(100vw - 2em);
     margin: 0;
+    border: 1px solid currentColor;
+    background-color: Canvas;
     transition-property: opacity, translate, scale, visibility;
     transition-duration: 0s;
   }
@@ -71,6 +74,10 @@
     [data-popover]:is([data-popover-placement="left"], [data-popover-placement="right"])[data-popover-align="end"]
   ) {
     inset-block-end: 0;
+  }
+
+  :where([data-popover] > [data-popover-content]) {
+    padding: 0.5em 1em;
   }
 
   :where(

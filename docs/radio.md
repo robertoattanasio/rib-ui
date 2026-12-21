@@ -41,6 +41,7 @@ A `<span>` with `aria-hidden` and `data-radio-indicator`: the dot you draw. Its 
 - Inside the root the control is visually hidden but still focusable: style the indicator through `:has()` on the root, such as `:has([data-radio-control]:checked)`, `:has([data-radio-control]:focus-visible)` and `:has([data-radio-control]:disabled)`.
 - `Radio.Control` used alone is a plain visible input.
 - The CSS makes the root an `inline-flex` row with a `0.5em` gap and no text selection. A disabled or non-clickable control gives the root `pointer-events: none`.
+- The bare look, all in `currentColor`: the indicator is a `1em` circle with a `1px` border and a `0.25em` padding, its `svg` filling it. It gets a `1px` ring while the control has `:focus-visible`, and a disabled control dims the root to `opacity: 0.5`.
 
 ## Example
 
