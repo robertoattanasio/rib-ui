@@ -1,5 +1,11 @@
 # rib-ui
 
+## 0.4.3
+
+### Patch Changes
+
+- f5fe2e9: Docs: the rules for agents move to `AGENTS.md`, and the README links the contributing guide.
+
 ## 0.4.2
 
 ### Patch Changes
