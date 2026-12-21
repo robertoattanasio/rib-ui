@@ -33,6 +33,14 @@
     );
   }
 
+  :where([data-slider]:dir(rtl))::-webkit-slider-runnable-track {
+    background: linear-gradient(
+      to left,
+      currentColor var(--rib-slider-value),
+      color-mix(in srgb, currentColor 30%, transparent) var(--rib-slider-value)
+    );
+  }
+
   :where([data-slider])::-moz-range-track {
     block-size: 0.25em;
     background: color-mix(in srgb, currentColor 30%, transparent);

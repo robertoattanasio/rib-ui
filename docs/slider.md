@@ -22,7 +22,7 @@ Slider(props: SliderProps): ReactElement
 - CSS can't read `value`: this property is what draws a filled track, such as `background: linear-gradient(to right, fill var(--rib-slider-value), track 0)`.
 - Your `onInput` runs after the library's, and a `style` you pass is merged with the property.
 - The CSS sets a pointer cursor, no text selection and `touch-action: pan-y`. A disabled or non-clickable slider gets `pointer-events: none`.
-- The native look is off (`appearance: none`), and the bare look draws it in `currentColor`: as wide as its container and `1em` tall, a `0.25em` track filled up to `--rib-slider-value` and at 30% after it (`::-moz-range-progress` in Firefox), a round `1em` thumb with a `1px` ring on `:focus-visible`, and `opacity: 0.5` when disabled.
+- The native look is off (`appearance: none`), and the bare look draws it in `currentColor`: as wide as its container and `1em` tall, a `0.25em` track filled up to `--rib-slider-value` and at 30% after it, mirrored in right-to-left (`::-moz-range-progress` in Firefox), a round `1em` thumb with a `1px` ring on `:focus-visible`, and `opacity: 0.5` when disabled.
 
 ## Example
 
