@@ -49,9 +49,10 @@ A `<span>` with `data-toggle-thumb`, which moves to the end of the track when ch
 
 - The root carries `data-toggle`. Import `rib-ui/toggle.css`.
 - The same rules as [Checkbox](./checkbox.md): inside the root the control is visually hidden but focusable, alone it is a plain visible input, and the parts are styled through `:has()` on the root.
-- The thumb moves with `translate`, by the inner width of the track minus its own: the track is a size container (`container-type: inline-size`) and the checked thumb sits at `calc(100cqi - 100%)`, mirrored in right-to-left. Give the track a width: as a container, it takes none from its content.
+- The thumb moves with `translate`, by the inner width of the track minus its own: the track is a size container (`container-type: inline-size`) and the checked thumb sits at `calc(100cqi - 100%)`, mirrored in right-to-left. As a container, the track takes no width from its content: the bare look gives it one, and yours replaces it.
 - The move is wired as a transition of `translate` with duration `0s`: set `transition-duration` on `Toggle.Thumb` to animate it.
 - A disabled or non-clickable control gives the root `pointer-events: none`.
+- The bare look, all in `currentColor`: the track is `2em` by `1em`, round, with a `1px` border and a `0.125em` padding; the thumb is a filled circle as tall as the inside of the track. The track gets a `1px` ring while the control has `:focus-visible`, and a disabled control dims the root to `opacity: 0.5`.
 
 ## Example
 

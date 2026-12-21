@@ -47,9 +47,11 @@ Both take every other prop of `<span>`.
 - Any other HTML element, such as a `<div>` or an `<a>` without `href`, gets `role="button"` and `tabindex="0"`. Enter clicks it on key down and Space on key up, as a native button does. `disabled` gives it `aria-disabled="true"`, `tabindex="-1"` and the same blocked events.
 - A component passed to `render`, such as a router's `Link`, gets no role and no keyboard handling: it is expected to render a link or a button itself. `disabled` gives it `aria-disabled="true"`, `tabindex="-1"` and the blocked events, and keeps its `href`.
 - `clickable={false}` adds `data-clickable="false"` and `tabindex="-1"` and blocks the same events, with no ARIA and no visual change.
-- The CSS makes the root an `inline-flex` row, centred, with a `0.5em` gap, `white-space: nowrap`, and no text selection. A disabled or non-clickable button gets `pointer-events: none`.
-- Icon and label sit in the JSX order, with the button's `gap` between them. The library sets no margin on the icon: the padding and the optical balance of an icon are yours.
-- `Button.Label` is trimmed to the cap height and the baseline (`text-box: trim-both cap alphabetic`), so the text sits centred in the padding. It has no `overflow`: with the trim, a clip on the label cuts the descenders at the baseline. An ellipsis or a text animation that clips goes on a wrapper around the label.
+- The CSS makes the root an `inline-flex` row, centred, with a `0.5em` gap, `white-space: nowrap` and no text selection, never wider than its container (`max-width: 100%`, `min-width: 0`). A disabled or non-clickable button gets `pointer-events: none`.
+- The bare look, all in `currentColor`: a `1px` border, a `0.5em 1em` padding, no background, the inherited colour and font, no underline on a link, a `1px` ring on `:focus-visible` with a `1px` offset, and `opacity: 0.5` when disabled. A class of yours replaces any of it.
+- Icon and label sit in the JSX order, with the button's `gap` between them. `Button.Icon` is `1cap` square and its `svg` fills it, so an icon never makes the button taller than its text. The library sets no margin on the icon: its optical balance is yours.
+- `Button.Label` is trimmed to the cap height and the baseline (`text-box: trim-both cap alphabetic`), so the text sits centred in the padding. It stays on one line and ends with an ellipsis when there is no room: `overflow-x: clip` clips only its sides, so the descenders stay whole, and a `0.125em` padding on its sides keeps the glyphs that overhang. Don't give it `overflow: hidden`: with the trim, it cuts the ascenders, the capitals and the descenders.
+- The trim applies only to a block container or an inline box. The library makes the label a block: keep it so. With `display: flex` or `grid` on the label the trim is dropped, with no warning.
 
 ## Example
 

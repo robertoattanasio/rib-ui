@@ -1,21 +1,39 @@
 @layer components.rib {
   :where([data-text-area]) {
-    display: inline-flex;
+    display: flex;
+    box-sizing: border-box;
+    width: 100%;
     align-items: stretch;
+    border: 1px solid currentColor;
     cursor: text;
+  }
+
+  :where([data-text-area]:has([data-text-area-control]:focus-visible)) {
+    outline: 1px solid currentColor;
+    outline-offset: 1px;
+  }
+
+  :where([data-text-area]:has([data-text-area-control]:disabled)) {
+    opacity: 0.5;
   }
 
   :where([data-text-area] [data-text-area-control]) {
     min-width: 0;
     flex: 1;
     margin: 0;
-    padding: 0;
+    padding: 0.5em 1em;
     border: 0;
     background: none;
     color: inherit;
     font: inherit;
     outline-style: none;
+    resize: none;
     field-sizing: content;
+  }
+
+  :where([data-text-area] [data-text-area-control])::placeholder {
+    color: currentColor;
+    opacity: 0.5;
   }
 
   :where([data-text-area]:has([data-text-area-control]:disabled)),

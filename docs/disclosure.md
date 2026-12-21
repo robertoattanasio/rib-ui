@@ -59,9 +59,10 @@ A `<div>` with `data-disclosure-content`, for what opens.
 ## Behavior
 
 - The root carries `data-disclosure`. Import `rib-ui/disclosure.css`. The open state is the browser's: style it on `[open]`.
-- The trigger is a flex row with a `0.5em` gap, without the native marker and with no text selection. Icon and label sit in the JSX order.
-- `Disclosure.Icon` shows the library's [Chevron](./chevron.md) unless given children.
-- `Disclosure.Label` is trimmed to the cap height like `Button.Label`, with the same rule: no clip on the label, put an ellipsis on a wrapper.
+- The root has a `1px` border in `currentColor`.
+- The trigger is a flex row with a `0.5em` gap and a `0.5em 1em` padding, as a button, without the native marker and with no text selection, and a `1px` ring on `:focus-visible`. Icon and label sit in the JSX order.
+- `Disclosure.Icon` shows the library's [Chevron](./chevron.md) unless given children. It is `1cap` square, its `svg` filling it, and turns by `180deg` while open.
+- `Disclosure.Label` is trimmed to the cap height and ends with an ellipsis like `Button.Label`, with the same rules: no `overflow: hidden` on it, and it stays a block, or the trim is dropped. It takes the free space of the trigger (`flex: 1`), so the icon always sits at one side.
 - `Disclosure.Content` must be a direct child of the root. It is the item of a grid on `::details-content` that goes from `0fr` to `1fr` rows, and it clips what overflows: give it no padding, put the padding on a child.
 - The open and close transition is wired on `::details-content` with `allow-discrete` and a duration of `0s`: set `transition-duration` on `::details-content` to animate it. Where `::details-content` isn't supported, it opens and closes at once.
 - `clickable={false}` on the root adds `data-clickable="false"`, turns off the pointer events of the whole element and blocks clicks, pointer down, mouse down, Enter and Space everywhere inside, the content included. The trigger stays in the tab order: to take it out, set `clickable={false}` on `Disclosure.Trigger`.

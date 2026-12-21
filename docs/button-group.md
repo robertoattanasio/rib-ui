@@ -30,7 +30,7 @@ A [Button](./button.md) with `data-button-group-item`, and every prop of a `Butt
 - An item renders `aria-pressed` only when `pressed` is given: style the current one through `[aria-pressed="true"]`.
 - An item's content is `Button.Icon` and `Button.Label`.
 - Every item is in the tab order, as the browser does with buttons.
-- The CSS makes the root an `inline-flex` row no wider than its container, with items stretched to the same height and allowed to shrink. Joining, equal widths and radii are yours.
+- The CSS makes the root an `inline-flex` row no wider than its container, with items stretched to the same height and allowed to shrink. Each item is a [Button](./button.md) with its bare look, but without the button's `max-width`: a negative margin that joins the borders of two items is not undone. Joining, equal widths and radii are yours.
 
 ## Example
 

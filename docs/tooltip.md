@@ -32,6 +32,7 @@ A `<span>` with `role="tooltip"`, `data-tooltip-content` and `data-tooltip-place
 - `Tooltip.Content` must be a direct child of the root. It is positioned absolutely (`z-index: 1`), as wide as its text, `0.25em` from the trigger, centred on it with `inset` and `translate`, on one line (`white-space: nowrap`), and it lets the pointer through. A margin you set moves it off centre: set the distance by overriding `inset`.
 - It shows on hover, where the device has hover, after 400ms, and at once while something inside the root has a visible focus (`:focus-visible`: the keyboard, not a click). There is no state and no JavaScript.
 - Hidden, it has `opacity: 0`: fade it with a transition on `opacity`. The 400ms come from `transition-delay` and go away on leave, so it hides without a delay.
+- The bare look draws it as the inverse of the page: a `CanvasText` background, `Canvas` text, a `0.25em 0.5em` padding and the text trimmed to the cap height. The trim holds while the content is a block, as its absolute position makes it: `display: flex` or `grid` on it drops the trim.
 - It doesn't flip or move to stay on screen.
 - Give `Tooltip.Content` an `id` and the trigger `aria-describedby` with it, so a screen reader reads the tooltip with the trigger.
 

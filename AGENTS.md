@@ -1,6 +1,6 @@
 # rib-ui
 
-Unstyled React building blocks on the native elements, for a design system to dress: `render`, compound parts, native state, and a CSS file of behaviour rules per component. Public package on npm.
+Unstyled React building blocks on the native elements, for a design system to dress: `render`, compound parts, native state, and a CSS file per component: its behaviour rules and a bare look in `currentColor`. Public package on npm.
 
 ## Shared rules
 
@@ -28,11 +28,14 @@ src/
   field.helper.ts           what Input and TextArea share
   <name>.tsx                the component and its parts
   <name>.type.ts            its prop types
-  <name>.css                its behaviour rules, exported as "rib-ui/<name>.css"
+  <name>.css                its behaviour rules and bare look, exported as "rib-ui/<name>.css"
   <name>.helper.ts          pure functions, when it has any
   <name>.hook.ts            hooks, when it has any
 docs/<name>.md
+playground/                 every component bare and in three sample styles, run with npm run playground; never published
 ```
+
+The playground runs on Vite and Linaria: its packages are the only dev dependencies besides `@robertoattanasio/tools`.
 
 ## Naming
 
@@ -65,9 +68,12 @@ docs/<name>.md
 ## CSS
 
 - One file per component, every rule in `@layer components.rib` and inside `:where()`: specificity zero. The sub-layer lets a design system put its own rules in a later sub-layer (`components.margo`), so the order of the imports never decides between rib-ui and the DS; a consumer's rules in `components` itself still win over both. Pseudo-elements go after the `:where()`.
-- No optical tuning: an icon gets no margin, the DS balances it where it wants. Behaviour only: layout that the component needs to work (`inline-flex` on a button, the grid of a disclosure's content, the hidden control inside a checkbox's label), `cursor`, `user-select`, `touch-action`, `pointer-events: none` on the disabled and the non-clickable, and the transitions wired with duration `0s` for the DS to set. Colours, sizes, borders, radii and durations are the DS's.
+- Behaviour first: layout that the component needs to work (`inline-flex` on a button, the grid of a disclosure's content, the hidden control inside a checkbox's label), `cursor`, `user-select`, `touch-action`, `pointer-events: none` on the disabled and the non-clickable, and the transitions wired with duration `0s` for the DS to set.
+- Then the bare look, the least that shows what a component is, the same in every file: a `1px` border, padding in `em` (`0.5em 1em`, as the button), icons `1cap` square, a `1px` ring with a `1px` offset on `:focus-visible`, `opacity: 0.5` when disabled, all in `currentColor`. The surfaces that must cover the page use the system colours: `Canvas` for the popover, `CanvasText` and `Canvas` for the tooltip. Radii only where the shape is the component (radio, toggle). No colours of its own, no durations, no animations, and nothing on a layer or its `::backdrop`: the dim is the DS's. No optical tuning: an icon gets no margin, the DS balances it where it wants.
 - No custom properties as inputs. The two outputs, `--rib-slider-value` and `--rib-progress-value`, are percentages the library writes and the DS reads.
-- `Button.Label` and `Disclosure.Label` are trimmed with `text-box: trim-both cap alphabetic` and have no `overflow`: with the trim, a clip on the label cuts the descenders at the baseline (GPU raster, every engine). Ellipsis and clipped text animations go on a wrapper.
+- `Button.Label`, `Disclosure.Label` and `Tooltip.Content` are trimmed with `text-box: trim-both cap alphabetic`. The two labels end with an ellipsis through `overflow-x: clip`, which clips only the sides. Never `overflow: hidden` on a trimmed label: it cuts the ascenders, the capitals and the descenders (GPU raster, every engine). The trim applies only to a block container or an inline box: the labels are `display: block`, the tooltip content is a block through its absolute position, and `display: flex` or `grid` drops the trim with no warning. Never trim a native field (`input`, `select`, `textarea`): it clips the glyphs the trim pushes out.
+- A button inside a ButtonGroup drops the button's `max-width: 100%`, so a DS can join the borders with a negative margin. The rule sits in `button.css`, after the root's, so the order of the imports doesn't matter.
+- `Disclosure.Content` gets no padding and no border: it is the item that the `::details-content` grid shrinks to zero, and its padding would not shrink. Padding goes on a child.
 - Where the platform is uneven, the base takes the Baseline feature and the rest degrades: `::details-content` with `allow-discrete` for the disclosure animation (not `interpolate-size`, Chrome-only), `field-sizing: content` for the text area, `display` and `overlay` transitions for the layer. Draw a layer's dim on the layer itself, not on `::backdrop`: only Chromium transitions `overlay`.
 
 ## Decisions taken

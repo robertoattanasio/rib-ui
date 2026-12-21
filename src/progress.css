@@ -1,11 +1,14 @@
 @layer components.rib {
   :where([data-progress]) {
     overflow: clip;
+    block-size: 0.25em;
+    background-color: color-mix(in srgb, currentColor 30%, transparent);
   }
 
   :where([data-progress] > [data-progress-indicator]) {
     inline-size: var(--rib-progress-value);
     block-size: 100%;
+    background-color: currentColor;
   }
 
   :where(:is([data-progress], [data-progress-indicator])[data-clickable="false"]) {

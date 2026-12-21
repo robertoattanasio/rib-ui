@@ -28,9 +28,28 @@
     flex-shrink: 0;
     align-items: center;
     container-type: inline-size;
+    box-sizing: border-box;
+    width: 2em;
+    height: 1em;
+    padding: 0.125em;
+    border: 1px solid currentColor;
+    border-radius: 1em;
+  }
+
+  :where([data-toggle]:has([data-toggle-control]:focus-visible) [data-toggle-track]) {
+    outline: 1px solid currentColor;
+    outline-offset: 1px;
+  }
+
+  :where([data-toggle]:has([data-toggle-control]:disabled)) {
+    opacity: 0.5;
   }
 
   :where([data-toggle] [data-toggle-thumb]) {
+    height: 100%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background-color: currentColor;
     transition-property: translate;
     transition-duration: 0s;
   }

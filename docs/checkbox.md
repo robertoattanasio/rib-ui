@@ -43,6 +43,7 @@ A `<span>` with `aria-hidden` and `data-checkbox-indicator`: the box you draw. I
 - `Checkbox.Control` used alone is a plain visible input, for a design system that draws the mark on the input itself.
 - `indeterminate` has no HTML attribute: the control sets the `indeterminate` property of the element through a ref. A `ref` you pass is merged with it, not replaced.
 - The CSS makes the root an `inline-flex` row with a `0.5em` gap and no text selection. A disabled or non-clickable control gives the root `pointer-events: none`.
+- The bare look, all in `currentColor`: the indicator is a `1em` square with a `1px` border and a `0.125em` padding, its `svg` filling it. It gets a `1px` ring while the control has `:focus-visible`, and a disabled control dims the root to `opacity: 0.5`.
 
 ## Example
 

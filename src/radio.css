@@ -28,6 +28,26 @@
     flex-shrink: 0;
     align-items: center;
     justify-content: center;
+    box-sizing: border-box;
+    width: 1em;
+    height: 1em;
+    padding: 0.25em;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+  }
+
+  :where([data-radio] [data-radio-indicator] > svg) {
+    width: 100%;
+    height: 100%;
+  }
+
+  :where([data-radio]:has([data-radio-control]:focus-visible) [data-radio-indicator]) {
+    outline: 1px solid currentColor;
+    outline-offset: 1px;
+  }
+
+  :where([data-radio]:has([data-radio-control]:disabled)) {
+    opacity: 0.5;
   }
 
   :where([data-radio]:not(:has([data-radio-control]:checked)) [data-radio-indicator] > *) {
