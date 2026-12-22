@@ -1,5 +1,7 @@
 # Rib UI
 
+> **Not maintained.** `rib-ui` is no longer developed. This package stays on npm and keeps working as it is, but it won't get new features or fixes.
+
 Unstyled React building blocks on the native elements. Each component gives the markup, the ARIA, the keyboard and the little JavaScript the browser doesn't, as named parts you compose, and a small CSS file at zero specificity: the behaviour, and a bare look in `currentColor` that shows what each part is. The look is yours: a design system dresses the parts with its own classes.
 
 What a component holds is the browser's or yours: rib-ui never keeps state.
