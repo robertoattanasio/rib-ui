@@ -1,5 +1,11 @@
 # rib-ui
 
+## 0.5.1
+
+### Patch Changes
+
+- 592ec51: Not maintained: the README says that rib-ui is no longer developed. The package stays on npm and keeps working as it is.
+
 ## 0.5.0
 
 ### Minor Changes
